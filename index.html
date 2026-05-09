@@ -17,6 +17,7 @@
       color: #6b5a3e;
     }
   }
+
   :root {
     --bg-cream: #faf6ef;
     --bg-section: #f3ece0;
@@ -34,7 +35,9 @@
     --surface: #fffdf8;
     --red-accent: #8b2e2e;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
     font-family: 'Source Serif 4', 'Amiri', Georgia, serif;
     font-size: 11pt;
@@ -44,6 +47,7 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
   /* ============ COVER PAGE ============ */
   .cover {
     page-break-after: always;
@@ -59,6 +63,7 @@
     overflow: hidden;
     padding: 3cm 2cm;
   }
+
   .cover::before {
     content: '';
     position: absolute;
@@ -68,18 +73,21 @@
       radial-gradient(ellipse at 80% 80%, rgba(184,148,46,0.06) 0%, transparent 50%);
     pointer-events: none;
   }
+
   .cover-border {
     position: absolute;
     inset: 1.2cm;
     border: 1px solid rgba(184,148,46,0.35);
     pointer-events: none;
   }
+
   .cover-border::before {
     content: '';
     position: absolute;
     inset: 0.25cm;
     border: 0.5px solid rgba(184,148,46,0.2);
   }
+
   .cover .bismillah {
     font-family: 'Amiri', serif;
     font-size: 28pt;
@@ -87,12 +95,14 @@
     margin-bottom: 1.5cm;
     letter-spacing: 0.05em;
   }
+
   .cover .ornament-line {
     width: 5cm;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
     margin: 0.8cm auto;
   }
+
   .cover .title-main {
     font-family: 'Playfair Display', serif;
     font-size: 36pt;
@@ -102,6 +112,7 @@
     margin-bottom: 0.3cm;
     text-transform: uppercase;
   }
+
   .cover .title-sub {
     font-family: 'Playfair Display', serif;
     font-size: 20pt;
@@ -110,6 +121,7 @@
     letter-spacing: 0.15em;
     margin-bottom: 1cm;
   }
+
   .cover .tagline {
     font-family: 'Source Serif 4', serif;
     font-size: 11pt;
@@ -119,6 +131,7 @@
     margin: 0 auto 0.5cm;
     line-height: 1.6;
   }
+
   .cover .motto {
     font-family: 'Source Serif 4', serif;
     font-size: 10pt;
@@ -127,6 +140,7 @@
     text-transform: uppercase;
     margin-top: 0.5cm;
   }
+
   .cover .version {
     font-family: 'Source Serif 4', serif;
     font-size: 8.5pt;
@@ -134,6 +148,7 @@
     margin-top: 1.5cm;
     letter-spacing: 0.1em;
   }
+
   .cover .quran-ref {
     font-family: 'Amiri', serif;
     font-size: 11pt;
@@ -143,6 +158,7 @@
     line-height: 1.8;
     direction: rtl;
   }
+
   .cover .quran-trans {
     font-family: 'Source Serif 4', serif;
     font-size: 9pt;
@@ -151,25 +167,576 @@
     max-width: 12cm;
     margin: 0.3cm auto 0;
   }
+
+  /* ============ INNER PAGES ============ */
+  .page {
+    page-break-after: always;
+    min-height: 90vh;
+    padding: 0;
+  }
+
+  .page:last-child {
+    page-break-after: avoid;
+  }
+
+  /* ============ TABLE OF CONTENTS ============ */
+  .toc-page {
+    page-break-after: always;
+    padding-top: 1cm;
+  }
+
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--green-deep);
+    text-align: center;
+    margin-bottom: 0.8cm;
+    letter-spacing: 0.1em;
+  }
+
+  .toc-ornament {
+    text-align: center;
+    margin-bottom: 1cm;
+    color: var(--gold);
+    font-size: 14pt;
+    letter-spacing: 0.3em;
+  }
+
+  .toc-section {
+    margin-bottom: 0.8cm;
+  }
+
+  .toc-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--green-deep);
+    padding: 0.2cm 0;
+    border-bottom: 1px solid var(--border-ornament);
+    margin-bottom: 0.2cm;
+    letter-spacing: 0.05em;
+  }
+
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.1cm 0 0.1cm 0.5cm;
+    font-size: 10pt;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .toc-item .dots {
+    flex: 1;
+    border-bottom: 1px dotted #c9b87a;
+    margin: 0 0.3cm;
+    min-width: 1cm;
+  }
+
+  .toc-item-sub {
+    padding-left: 1.2cm;
+    font-size: 9.5pt;
+    color: var(--text-muted);
+  }
+
+  /* ============ SECTION DIVIDERS ============ */
+  .section-divider {
+    page-break-before: always;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 85vh;
+    background: linear-gradient(175deg, var(--bg-cream) 0%, var(--bg-section) 100%);
+    position: relative;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 2cm;
+    left: 2cm;
+    right: 2cm;
+    bottom: 2cm;
+    border: 1px solid var(--border-ornament);
+  }
+
+  .section-divider .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 14pt;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5cm;
+  }
+
+  .section-divider .chapter-icon {
+    font-size: 36pt;
+    color: var(--gold);
+    margin-bottom: 0.5cm;
+  }
+
+  .section-divider .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30pt;
+    font-weight: 800;
+    color: var(--green-deep);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4cm;
+  }
+
+  .section-divider .chapter-subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11pt;
+    font-style: italic;
+    color: var(--text-muted);
+    max-width: 12cm;
+    line-height: 1.6;
+  }
+
+  .section-divider .chapter-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 18pt;
+    color: var(--gold-dark);
+    margin-top: 0.8cm;
+    direction: rtl;
+  }
+
+  /* ============ CONTENT STYLES ============ */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 1.2cm 0 0.4cm;
+    padding-bottom: 0.2cm;
+    border-bottom: 2px solid var(--gold);
+    letter-spacing: 0.03em;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13pt;
+    font-weight: 600;
+    color: var(--green-mid);
+    margin: 0.8cm 0 0.3cm;
+  }
+
+  h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--gold-dark);
+    margin: 0.5cm 0 0.2cm;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  p {
+    margin-bottom: 0.35cm;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .intro-text {
+    font-size: 10.5pt;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 0.5cm;
+    padding: 0.4cm 0.6cm;
+    border-left: 3px solid var(--gold);
+    background: rgba(184,148,46,0.04);
+  }
+
+  /* ============ AMALAN CARD ============ */
+  .amalan-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,184,122,0.4);
+    border-radius: 4px;
+    padding: 0.6cm 0.7cm;
+    margin: 0.5cm 0 0.7cm;
+    position: relative;
+    page-break-inside: avoid;
+  }
+
+  .amalan-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-deep), var(--gold), var(--green-deep));
+    border-radius: 4px 4px 0 0;
+  }
+
+  .amalan-number {
+    position: absolute;
+    top: -0.3cm;
+    left: 0.5cm;
+    background: var(--green-deep);
+    color: #f0ece4;
+    font-family: 'Playfair Display', serif;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 0.1cm 0.3cm;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .amalan-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 0.2cm 0 0.3cm;
+    padding-right: 1cm;
+  }
+
+  .arabic-text {
+    font-family: 'Amiri', serif;
+    font-size: 16pt;
+    line-height: 2;
+    color: var(--text-primary);
+    direction: rtl;
+    text-align: right;
+    padding: 0.3cm 0.2cm;
+    margin: 0.2cm 0;
+    background: rgba(26,74,46,0.03);
+    border-radius: 3px;
+  }
+
+  .transliteration {
+    font-family: 'Source Serif 4', serif;
+    font-size: 10pt;
+    font-style: italic;
+    color: var(--text-muted);
+    margin: 0.15cm 0;
+    padding-left: 0.3cm;
+    border-left: 2px solid var(--gold-light);
+  }
+
+  .translation {
+    font-family: 'Source Serif 4', serif;
+    font-size: 10.5pt;
+    color: var(--text-body);
+    margin: 0.2cm 0;
+    padding: 0.2cm 0.3cm;
+    background: rgba(184,148,46,0.05);
+    border-radius: 3px;
+  }
+
+  .reference-block {
+    margin: 0.3cm 0 0.1cm;
+    padding: 0.3cm 0.4cm;
+    background: var(--bg-section);
+    border-radius: 3px;
+    border-left: 3px solid var(--green-mid);
+  }
+
+  .reference-block .ref-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.1cm;
+  }
+
+  .reference-block .ref-text {
+    font-size: 9.5pt;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .context-note {
+    font-size: 9pt;
+    color: var(--text-light);
+    margin-top: 0.2cm;
+    padding: 0.2cm 0.3cm;
+    border-top: 1px dashed rgba(201,184,122,0.4);
+    line-height: 1.5;
+  }
+
+  .flag-verify {
+    display: inline-block;
+    background: rgba(139,46,46,0.1);
+    color: var(--red-accent);
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 0.05cm 0.3cm;
+    border-radius: 2px;
+    border: 1px solid rgba(139,46,46,0.2);
+    margin-top: 0.15cm;
+    letter-spacing: 0.03em;
+  }
+
+  .flag-verify::before {
+    content: '⚠ ';
+  }
+
+  /* ============ QURAN BOX ============ */
+  .quran-box {
+    background: linear-gradient(135deg, rgba(26,74,46,0.06), rgba(184,148,46,0.06));
+    border: 1px solid rgba(26,74,46,0.2);
+    border-radius: 4px;
+    padding: 0.5cm;
+    margin: 0.4cm 0;
+    page-break-inside: avoid;
+  }
+
+  .quran-box .quran-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 15pt;
+    line-height: 2;
+    direction: rtl;
+    text-align: right;
+    color: var(--text-primary);
+    margin-bottom: 0.2cm;
+  }
+
+  .quran-box .quran-trans {
+    font-size: 10pt;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 0.15cm;
+  }
+
+  .quran-box .quran-ref {
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--green-mid);
+    text-align: right;
+  }
+
+  /* ============ PRINCIPLE BOX ============ */
+  .principle-box {
+    background: rgba(184,148,46,0.06);
+    border: 1px solid rgba(184,148,46,0.25);
+    border-radius: 4px;
+    padding: 0.5cm 0.6cm;
+    margin: 0.4cm 0;
+    page-break-inside: avoid;
+  }
+
+  .principle-box .principle-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.15cm;
+  }
+
+  /* ============ HADITH BOX ============ */
+  .hadith-box {
+    background: rgba(26,74,46,0.04);
+    border: 1px solid rgba(26,74,46,0.15);
+    border-radius: 4px;
+    padding: 0.4cm 0.5cm;
+    margin: 0.3cm 0;
+    page-break-inside: avoid;
+  }
+
+  .hadith-box .hadith-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 14pt;
+    line-height: 2;
+    direction: rtl;
+    text-align: right;
+    color: var(--text-primary);
+    margin-bottom: 0.15cm;
+  }
+
+  .hadith-box .hadith-trans {
+    font-size: 10pt;
+    font-style: italic;
+    color: var(--text-body);
+    margin-bottom: 0.1cm;
+  }
+
+  .hadith-box .hadith-ref {
+    font-size: 9pt;
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+
+  /* ============ NARRATIVE BOX ============ */
+  .narrative-box {
+    background: var(--surface);
+    border: 1px solid rgba(201,184,122,0.3);
+    border-radius: 4px;
+    padding: 0.5cm 0.6cm;
+    margin: 0.4cm 0;
+    page-break-inside: avoid;
+    border-left: 4px solid var(--gold);
+  }
+
+  .narrative-box .narrative-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--gold-dark);
+    margin-bottom: 0.2cm;
+  }
+
+  /* ============ TABLE STYLES ============ */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.4cm 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+
+  .ref-table th {
+    background: var(--green-deep);
+    color: #f0ece4;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 9pt;
+    padding: 0.2cm 0.3cm;
+    text-align: left;
+    letter-spacing: 0.05em;
+  }
+
+  .ref-table td {
+    padding: 0.15cm 0.3cm;
+    border-bottom: 1px solid rgba(201,184,122,0.2);
+    vertical-align: top;
+  }
+
+  .ref-table tr:nth-child(even) td {
+    background: rgba(26,74,46,0.02);
+  }
+
+  /* ============ SEPARATOR ============ */
+  .ornament-sep {
+    text-align: center;
+    margin: 0.8cm 0;
+    color: var(--gold);
+    font-size: 12pt;
+    letter-spacing: 0.5em;
+  }
+
+  /* ============ FOOTNOTE ============ */
+  .footnote {
+    font-size: 8.5pt;
+    color: var(--text-light);
+    border-top: 1px solid rgba(201,184,122,0.3);
+    padding-top: 0.15cm;
+    margin-top: 0.3cm;
+    line-height: 1.4;
+  }
+
+  /* ============ LISTS ============ */
+  ul, ol {
+    margin: 0.2cm 0 0.3cm 0.8cm;
+  }
+
+  li {
+    margin-bottom: 0.1cm;
+  }
+
+  /* ============ GRADE BADGE ============ */
+  .grade {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 0.02cm 0.2cm;
+    border-radius: 2px;
+    margin-left: 0.1cm;
+    letter-spacing: 0.03em;
+  }
+
+  .grade-shahih {
+    background: rgba(26,74,46,0.15);
+    color: var(--green-deep);
+  }
+
+  .grade-hasan {
+    background: rgba(184,148,46,0.2);
+    color: var(--gold-dark);
+  }
+
+  .grade-dhaif {
+    background: rgba(139,46,46,0.12);
+    color: var(--red-accent);
+  }
+
+  /* ============ PRINT MEDIA ============ */
   @media print {
-    body { background: white; }
-    .cover { height: 100%; }
+    body {
+      background: white;
+    }
+    .cover {
+      height: 100%;
+    }
+    .section-divider {
+      min-height: 100%;
+    }
+    .page {
+      min-height: auto;
+    }
+  }
+
+  /* ============ NUMBERING COUNTER ============ */
+  .amalan-counter {
+    counter-reset: amalan;
+  }
+
+  /* ============ TWO COLUMN LAYOUT ============ */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5cm;
+  }
+
+  .two-col > * {
+    min-width: 0;
+  }
+
+  @media print {
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5cm;
+    }
   }
 </style>
 </head>
 <body>
+
+<!-- ================================================================ -->
+<!-- COVER PAGE -->
+<!-- ================================================================ -->
 <div class="cover">
   <div class="cover-border"></div>
+
   <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
   <div class="ornament-line"></div>
+
   <div class="title-main">Kitab Hidup Pribadiku</div>
   <div class="title-sub">Panduan Amalan Harian Islami</div>
+
   <div class="ornament-line"></div>
+
   <div class="tagline">
     Dari Sepertiga Malam Hingga Menutup Mata — Setiap Nafas untuk Allah
   </div>
+
   <div class="motto">Eling &middot; Beruntung &middot; Kaya Raya &middot; Husnul Khatimah</div>
+
   <div class="ornament-line"></div>
+
   <div class="quran-ref">
     إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ
   </div>
@@ -177,14 +744,1843 @@
     "Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanya untuk Allah Tuhan semesta alam."<br>
     — QS. Al-An'am: 162
   </div>
+
   <div class="version">Versi Final &middot; April 2026 &middot; Dokumen Pribadi dan Konfidensial</div>
 </div>
-<div style="page-break-after: always; padding: 3cm 2cm; text-align: center; color: #666; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
-  <p style="margin-top: 5cm; font-size: 18pt; font-weight: bold; color: #1a4a2e;">Kitab Hidup Pribadiku</p>
-  <p style="margin-top: 2cm; font-size: 14pt; color: #2d6b45;">Panduan Amalan Harian Islami</p>
-  <p style="margin-top: 2cm; font-size: 12pt; color: #b8942e;">7 Bab + 7 Lampiran</p>
-  <p style="margin-top: 3cm; font-size: 11pt;">Dokumen lengkap siap untuk ditampilkan.</p>
-  <p style="margin-top: 1cm; font-size: 10pt; color: #999;">Gunakan browser untuk melihat, atau export ke PDF.</p>
+
+<!-- ================================================================ -->
+<!-- TABLE OF CONTENTS -->
+<!-- ================================================================ -->
+<div class="toc-page page">
+  <div class="toc-title">Daftar Isi</div>
+  <div class="toc-ornament">❧ ❧ ❧</div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 01 — Bangun Tidur</div>
+    <div class="toc-item"><span>Doa Bangun Tidur</span><span class="dots"></span><span>4</span></div>
+    <div class="toc-item"><span>Doa Ketika Terkejut dari Tidur</span><span class="dots"></span><span>4</span></div>
+    <div class="toc-item"><span>Berwudhu dan Bersuci</span><span class="dots"></span><span>5</span></div>
+    <div class="toc-item"><span>Shalat Tahajjud — Sepertiga Malam Terakhir</span><span class="dots"></span><span>5</span></div>
+    <div class="toc-item"><span>Shalat Witir</span><span class="dots"></span><span>6</span></div>
+    <div class="toc-item"><span>Dzikir dan Istighfar Sepertiga Malam</span><span class="dots"></span><span>6</span></div>
+    <div class="toc-item"><span>Doa Memohon Rezeki yang Cukup</span><span class="dots"></span><span>7</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 02 — Subuh (Pagi Hari)</div>
+    <div class="toc-item"><span>Adzan dan Iqamah</span><span class="dots"></span><span>9</span></div>
+    <div class="toc-item"><span>Shalat Subuh Berjamaah</span><span class="dots"></span><span>9</span></div>
+    <div class="toc-item"><span>Dzikir Pagi</span><span class="dots"></span><span>10</span></div>
+    <div class="toc-item"><span>Shalat Dhuha</span><span class="dots"></span><span>10</span></div>
+    <div class="toc-item"><span>Berlindung dari Kekafiran dan Kefakiran</span><span class="dots"></span><span>11</span></div>
+    <div class="toc-item"><span>Berlindung dari Kesedihan dan Kesusahan</span><span class="dots"></span><span>11</span></div>
+    <div class="toc-item"><span>Memulai Hari dengan Proaktif dan Tidak Menunda</span><span class="dots"></span><span>12</span></div>
+    <div class="toc-item"><span>Merencanakan Hari</span><span class="dots"></span><span>12</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 03 — Dzuhur</div>
+    <div class="toc-item"><span>Shalat Dzuhur</span><span class="dots"></span><span>14</span></div>
+    <div class="toc-item"><span>Dzikir dan Istighfar Tengah Hari</span><span class="dots"></span><span>14</span></div>
+    <div class="toc-item"><span>Makan dengan Porsi yang Tepat</span><span class="dots"></span><span>15</span></div>
+    <div class="toc-item"><span>Larangan Israf dalam Makanan</span><span class="dots"></span><span>15</span></div>
+    <div class="toc-item"><span>Bersyukur atas Nikmat</span><span class="dots"></span><span>16</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 04 — Ashar</div>
+    <div class="toc-item"><span>Shalat Ashar</span><span class="dots"></span><span>18</span></div>
+    <div class="toc-item"><span>Menyambung Silaturahmi</span><span class="dots"></span><span>18</span></div>
+    <div class="toc-item"><span>Bertawakal Disertai Ikhtiar</span><span class="dots"></span><span>19</span></div>
+    <div class="toc-item"><span>Menuntut Ilmu Secara Konsisten</span><span class="dots"></span><span>19</span></div>
+    <div class="toc-item"><span>Menjaga Amanah dan Catatan Utang</span><span class="dots"></span><span>20</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 05 — Maghrib</div>
+    <div class="toc-item"><span>Shalat Maghrib</span><span class="dots"></span><span>22</span></div>
+    <div class="toc-item"><span>Dzikir Petang</span><span class="dots"></span><span>22</span></div>
+    <div class="toc-item"><span>Berbuka dengan Sederhana</span><span class="dots"></span><span>23</span></div>
+    <div class="toc-item"><span>Menjaga Hubungan Keluarga</span><span class="dots"></span><span>23</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 06 — Isya</div>
+    <div class="toc-item"><span>Shalat Isya Berjamaah</span><span class="dots"></span><span>25</span></div>
+    <div class="toc-item"><span>Shalat Rawatib Ba'diyah Isya</span><span class="dots"></span><span>25</span></div>
+    <div class="toc-item"><span>Infak dan Sedekah</span><span class="dots"></span><span>26</span></div>
+    <div class="toc-item"><span>Sedekah Terbaik</span><span class="dots"></span><span>26</span></div>
+    <div class="toc-item"><span>Zakat — Penyuci Harta</span><span class="dots"></span><span>27</span></div>
+    <div class="toc-item"><span>Prioritas Nafkah: Keluarga Terlebih Dahulu</span><span class="dots"></span><span>27</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Bab 07 — Tidur</div>
+    <div class="toc-item"><span>Wudhu Sebelum Tidur</span><span class="dots"></span><span>29</span></div>
+    <div class="toc-item"><span>Doa Sebelum Tidur</span><span class="dots"></span><span>29</span></div>
+    <div class="toc-item"><span>Membaca Ayat Kursi</span><span class="dots"></span><span>30</span></div>
+    <div class="toc-item"><span>Membaca Surat Al-Ikhlas, Al-Falaq, An-Nas</span><span class="dots"></span><span>30</span></div>
+    <div class="toc-item"><span>Tidur dalam Keadaan Zuhud</span><span class="dots"></span><span>31</span></div>
+    <div class="toc-item"><span>Muhasabah — Evaluasi Diri</span><span class="dots"></span><span>31</span></div>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">Lampiran</div>
+    <div class="toc-item"><span>Prinsip Zuhd dalam Kehidupan Sehari-hari</span><span class="dots"></span><span>33</span></div>
+    <div class="toc-item"><span>8 Cara Meningkatkan Kekayaan dan Kualitas Hidup</span><span class="dots"></span><span>35</span></div>
+    <div class="toc-item"><span>10 Penyebab Berkurangnya Rezeki</span><span class="dots"></span><span>38</span></div>
+    <div class="toc-item"><span>Doa-do Harian Lengkap</span><span class="dots"></span><span>40</span></div>
+    <div class="toc-item"><span>Indeks Referensi Qur'an</span><span class="dots"></span><span>42</span></div>
+    <div class="toc-item"><span>Indeks Referensi Hadits</span><span class="dots"></span><span>43</span></div>
+    <div class="toc-item"><span>Catatan Sumber dan Metodologi</span><span class="dots"></span><span>44</span></div>
+  </div>
 </div>
+
+<!-- ================================================================ -->
+<!-- BAB 01 — BANGUN TIDUR -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 01</div>
+  <div class="chapter-icon">☪</div>
+  <div class="chapter-title">Bangun Tidur</div>
+  <div class="chapter-subtitle">
+    Dari sepertiga malam terakhir hingga fajar menyingsing —<br>
+    memulai hari dengan dzikir, tahajjud, dan harapan kepada Allah
+  </div>
+  <div class="chapter-arabic">مِنَ الثُّلُثِ الآخِرِ مِنَ اللَّيْلِ</div>
+</div>
+
+<div class="page amalan-counter">
+
+<h2>Doa dan Amalan Bangun Tidur</h2>
+
+<p class="intro-text">
+  Tidur adalah saudara kematian. Ketika Allah mengembalikan kesadaran kita, saat itulah kita diberi kesempatan baru untuk bertaubat, beribadah, dan memperbaiki diri. Berikut adalah amalan-amalan yang dianjurkan sejak membuka mata hingga memasuki waktu Subuh.
+</p>
+
+<!-- Amalan 1 -->
+<div class="hamalan-card">
+  <div class="amalan-number">1.1</div>
+  <div class="amalan-title">Doa Bangun Tidur</div>
+
+  <div class="arabic-text">
+    اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ
+  </div>
+
+  <div class="transliteration">
+    Alhamdulillahilladzi ahyana ba'da ma amatana wa ilaihin nusyur.
+  </div>
+
+  <div class="translation">
+    "Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali (dibangkitkan)."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Shahih al-Bukhari, Kitab Da'awat, Hadits no. 6314 — dari Al-Bara' bin Azib رضي الله عنهما.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Dibaca segera setelah bangun tidur, sebelum berbicara atau melakukan hal lain. Doa ini merupakan ungkapan syukur atas nikmat kehidupan yang diberikan kembali oleh Allah setelah "kematian kecil" (tidur).
+  </div>
+</div>
+
+<!-- Amalan 2 -->
+<div class="amalan-card">
+  <div class="amalan-number">1.2</div>
+  <div class="amalan-title">Doa Ketika Terkejut dari Tidur</div>
+
+  <div class="arabic-text">
+    لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ
+  </div>
+
+  <div class="transliteration">
+    La ilaha illallahu wahdahu la syarika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli syay'in qadir.
+  </div>
+
+  <div class="translation">
+    "Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Shahih al-Bukhari, Kitab Da'awat, Hadits no. 6313 — dari Abu Hurairah رضي الله عنه.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Dibaca ketika terbangun di malam hari. Diikuti dengan memohon kepada Allah: "Alhamdulillahilladzi kafani wa awani, wa amanani wa aqani, wa razaqani" (jika relevan). Lalu berdoa untuk kebaikan dunia dan akhirat.
+  </div>
+</div>
+
+<!-- Amalan 3 -->
+<div class="amalan-card">
+  <div class="amalan-number">1.3</div>
+  <div class="amalan-title">Berwudhu dan Bersuci</div>
+
+  <p>
+    Setelah bangun tidur, dianjurkan untuk berwudhu sebelum melanjutkan aktivitas ibadah. Wudhu membersihkan hadats kecil dan mempersiapkan diri untuk shalat.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Apabila salah seorang dari kalian bangun dari tidurnya, maka janganlah ia mencelupkan tangannya ke dalam bejana sebelum ia membasuhnya tiga kali, karena ia tidak tahu di mana tangannya bermalam." — Shahih al-Bukhari, Kitab al-Wudhu, Hadits no. 162; Shahih Muslim, Kitab al-Haidh, Hadits no. 278.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 4 -->
+<div class="amalan-card">
+  <div class="amalan-number">1.4</div>
+  <div class="amalan-title">Shalat Tahajjud — Sepertiga Malam Terakhir</div>
+
+  <p>
+    Shalat malam (Tahajjud/Qiyamul Lail) adalah shalat sunnah yang dikerjakan setelah bangun dari tidur di malam hari. Sepertiga malam terakhir adalah waktu yang paling utama, ketika Allah turun ke langit dunia dan mengabulkan doa hamba-Nya.
+  </p>
+
+  <div class="quran-box">
+    <div class="quran-arabic">
+      وَمِنَ اللَّيْلِ فَتَهَجَّدْ بِهِ نَافِلَةً لَّكَ عَسَىٰ أَن يَبْعَثَكَ رَبُّكَ مَقَامًا مَّحْمُودًا
+    </div>
+    <div class="quran-trans">
+      "Dan pada sebagian malam, lakukanlah shalat Tahajjud sebagai suatu ibadah tambahan bagimu; mudah-mudahan Tuhanmu mengangkatmu ke tempat yang terpuji."
+    </div>
+    <div class="quran-ref">— QS. Al-Isra: 79</div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Rabb kita Tabaraka wa Ta'ala turun setiap malam ke langit dunia ketika tersisa sepertiga malam yang terakhir, lalu Dia berfirman: 'Siapa yang berdoa kepada-Ku, akan Aku kabulkan. Siapa yang meminta kepada-Ku, akan Aku beri. Siapa yang memohon ampun kepada-Ku, akan Aku ampuni.'" — Shahih al-Bukhari, Kitab at-Tahajjud, Hadits no. 1145; Shahih Muslim, Kitab Shalat al-Musafirin, Hadits no. 758.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Minimal 2 rakaat, maksimal tidak dibatasi. Dianjutkan dengan Witir sebagai penutup. Nabi ﷺ biasa shalat 8 rakaat (tidak termasuk Witir) atau 11 rakaat (termasuk Witir). — Shahih al-Bukhari no. 1147; Shahih Muslim no. 736.
+  </div>
+</div>
+
+<!-- Amalan 5 -->
+<div class="amalan-card">
+  <div class="amalan-number">1.5</div>
+  <div class="amalan-title">Shalat Witir</div>
+
+  <p>
+    Witir adalah shalat penutup malam yang terdiri dari rakaat ganjil. Dikerjakan setelah Tahajjud atau setelah shalat malam lainnya.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Jadikanlah shalat Witir sebagai shalat terakhir kalian di malam hari." — Shahih al-Bukhari, Kitab at-Tahajjud, Hadits no. 998; Shahih Muslim, Kitab Shalat al-Musafirin, Hadits no. 751.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Witir minimal 1 rakaat, biasa dikerjakan 3 rakaat. Witir hukumnya sunnah mu'akkad (sangat dianjurkan) menurut jumhur ulama.
+  </div>
+</div>
+
+<!-- Amalan 6 -->
+<div class="amalan-card">
+  <div class="amalan-number">1.6</div>
+  <div class="amalan-title">Dzikir dan Istighfar Sepertiga Malam</div>
+
+  <p>
+    Sepertiga malam terakhir adalah waktu terbaik untuk beristighfar dan berdzikir. Istighfar secara konsisten membuka pintu rezeki dan mendatangkan keberkahan.
+  </p>
+
+  <div class="quran-box">
+    <div class="quran-arabic">
+      فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا وَيُمْدِدْكُم بِأَمْوَالٍ وَبَنِينَ
+    </div>
+    <div class="quran-trans">
+      "Maka aku katakan kepada mereka: 'Mohonlah ampun kepada Tuhanmu, sesungguhnya Dia Maha Pengampun, niscaya Dia akan mengirimkan hujan kepadamu dengan lebat, dan Dia akan memperbanyak harta dan anak-anakmu.'"
+    </div>
+    <div class="quran-ref">— QS. Nuh: 10–11</div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Terkait keutamaan istighfar: Dr. Belal Assaad menjelaskan bahwa istighfar memiliki cara membuka pintu rezeki. Para ulama mengutip QS. Nuh: 10-11 sebagai dalil bahwa istighfar melancarkan rezeki dan memperbanyak harta.
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 7 -->
+<div class="amalan-card">
+  <div class="amalan-number">1.7</div>
+  <div class="amalan-title">Doa Memohon Rezeki yang Cukup</div>
+
+  <div class="arabic-text">
+    اَللّٰهُمَّ اكْفِنِيْ بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِيْ بِفَضْلِكَ عَمَّنْ سِوَاكَ
+  </div>
+
+  <div class="transliteration">
+    Allahumma-kfini bi halalika 'an haramika wa aghnini bi fadhlika 'amman siwak.
+  </div>
+
+  <div class="translation">
+    "Ya Allah, cukupkanlah aku dengan yang halal dan jauhkanlah aku dari yang haram, dan cukupkanlah aku dengan karunia-Mu dari selain-Mu."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Sunan at-Tirmidzi, Kitab Da'awat, Hadits no. 3563. At-Tirmidzi menyatakan hadits ini hasan gharib.
+      <span class="grade grade-hasan">Hasan</span>
+    </div>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- BAB 02 — SUBUH -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 02</div>
+  <div class="chapter-icon">☀</div>
+  <div class="chapter-title">Subuh</div>
+  <div class="chapter-subtitle">
+    Dari fajar hingga terbit matahari —<br>
+    shalat Subuh berjamaah, dzikir pagi, dan memulai hari dengan penuh berkah
+  </div>
+  <div class="chapter-arabic">صَلَاةُ الْفَجْرِ</div>
+</div>
+
+<div class="page">
+
+<h2>Shalat Subuh dan Amalan Pagi Hari</h2>
+
+<p class="intro-text">
+  Shalat Subuh berjamaah di masjid adalah penanda awal hari seorang Muslim. Waktu setelah Subuh hingga terbit matahari adalah waktu yang sangat berharga — dijaga oleh Allah dan dipenuhi berkah bagi hamba-Nya yang bersyukur.
+</p>
+
+<!-- Amalan 8 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.1</div>
+  <div class="amalan-title">Shalat Subuh Berjamaah</div>
+
+  <p>
+    Shalat Subuh berjamaah di masjid memiliki keutamaan yang sangat besar. Nabi ﷺ menyatakan bahwa shalat Subuh berjamaah lebih utama dari dunia dan seisinya.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa yang shalat Subuh berjamaah, maka ia berada dalam jaminan Allah." — Shahih Muslim, Kitab al-Masajid, Hadits no. 657.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Tambahan</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Shalat berjamaah lebih utama 27 derajat daripada shalat sendirian." — Shahih al-Bukhari, Kitab al-Adhan, Hadits no. 645; Shahih Muslim, Kitab al-Masajid, Hadits no. 650.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 9 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.2</div>
+  <div class="amalan-title">Shalat Sunnah Rawatib Sebelum Subuh (Fajar)</div>
+
+  <p>
+    Shalat sunnah 2 rakaat sebelum Subuh adalah shalat sunnah rawatib yang paling utama di antara semua shalat sunnah rawatib.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Dua rakaat Fajar (sebelum Subuh) lebih baik dari dunia dan seisinya." — Shahih Muslim, Kitab Shalat al-Musafirin, Hadits no. 725.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 10 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.3</div>
+  <div class="amalan-title">Dzikir Pagi</div>
+
+  <p>
+    Setelah shalat Subuh, dianjurkan untuk berdzikir hingga terbit matahari, kemudian shalat Dhuha 2 rakaat. Dzikir pagi dan petang adalah benteng seorang Muslim.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa yang shalat Subuh berjamaah, lalu ia duduk berdzikir kepada Allah hingga terbit matahari, kemudian shalat 2 rakaat, maka ia mendapat pahala seperti pahala haji dan umrah yang sempurna, sempurna, sempurna." — Sunan at-Tirmidzi, Kitab Shalat, Hadits no. 586.
+      <span class="grade grade-hasan">Hasan</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Adapun dzikir-dzikir spesifik yang dibaca di pagi hari (seperti ta'awudz, tasbih, tahmid, tahlil, takbir, dll.) terdapat dalam kitab-kitab dzikir seperti Hisnul Muslim dan Al-Adzkar karya Imam An-Nawawi. Rincian bacaan dzikir pagi <span class="flag-verify">Referensi detail bacaan dzikir pagi perlu dirujuk dari kitab Hisnul Muslim atau Al-Adzkar — tidak disebutkan secara lengkap dalam sumber referensi ini</span>.
+  </div>
+</div>
+
+<!-- Amalan 11 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.4</div>
+  <div class="amalan-title">Shalat Dhuha</div>
+
+  <p>
+    Shalat Dhuha dikerjakan setelah matahari naik setinggi tombak hingga menjelang waktu Dhuhr. Minimal 2 rakaat, idealnya 4 atau 8 rakaat.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Di dalam tubuh manusia terdapat 360 ruas tulang, maka setiap ruas itu disedekahi. Setiap tasbih adalah sedekah, setiap tahmid adalah sedekah, setiap tahlil adalah sedekah, setiap takbir adalah sedekah, amar ma'ruf nahi munkar adalah sedekah, dan cukuplah 2 rakaat Dhuha sebagai gantinya." — Shahih Muslim, Kitab Shalat al-Musafirin, Hadits no. 720.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 12 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.5</div>
+  <div class="amalan-title">Doa Setelah Shalat: Berlindung dari Kekafiran dan Kefakiran</div>
+
+  <div class="arabic-text">
+    اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ
+  </div>
+
+  <div class="transliteration">
+    Allahumma inni a'udzuka minal-kufri wal-faqr.
+  </div>
+
+  <div class="translation">
+    "Ya Allah, aku berlindung kepada-Mu dari kekafiran dan kefakiran."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Sunan Abu Dawud, Kitab al-Witr, Hadits no. 1537 — dari Abu Bakrah رضي الله عنه. Dibaca setiap selesai shalat fardhu.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Dr. Belal Assaad menjelaskan: kemiskinan dan kekafiran digabungkan dalam satu doa karena kemiskinan dapat mengarah pada keputusasaan, menjual kehormatan, berurusan dengan yang haram untuk bertahan hidup, bahkan meninggalkan agama. Nabi ﷺ tidak menyukai kemiskinan dan sering berlindung darinya.
+  </div>
+</div>
+
+<!-- Amalan 13 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.6</div>
+  <div class="amalan-title">Doa Berlindung dari Kesusahan, Kesedihan, dan Ketidakmampuan</div>
+
+  <div class="arabic-text">
+    اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ
+  </div>
+
+  <div class="transliteration">
+    Allahumma inni a'udzuka minal-hammi wal-hazan, wa a'udzuka minal-'ajzi wal-kasal, wa a'udzuka minal-jubni wal-bukhl, wa a'udzuka min ghalabatid-daini wa qahrir-rijal.
+  </div>
+
+  <div class="translation">
+    "Ya Allah, aku berlindung kepada-Mu dari kesusahan dan kesedihan, dari ketidakmampuan dan kemalasan, dari kepengecutan dan kekikiran, dari lilitan utang dan tekanan manusia."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Shahih al-Bukhari, Kitab Da'awat, Hadits no. 6369; Shahih Muslim, Kitab adz-Dzikr, Hadits no. 2706.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 14 -->
+<div class="amalan-card">
+  <div class="amalan-number">2.7</div>
+  <div class="amalan-title">Memulai Hari dengan Proaktif dan Merencanakan Hari</div>
+
+  <p>
+    Islam menganjurkan umatnya untuk tidak menunda-nunda pekerjaan dan memulai hari lebih awal. Dr. Belal Assaad menekankan bahwa kemalasan adalah pilihan, dan keaktifan juga pilihan.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Dr. Belal Assaad mencatat: hadits-hadits spesifik tentang kebangkitan subuh dan keberkahan pagi hari sebagian besar berstatus dhaif (lemah) dalam sanadnya. Namun secara umum, memulai hari lebih awal dianjurkan berdasarkan kebiasaan Nabi ﷺ.
+      <span class="flag-verify">Hadits khusus tentang keberkahan bangun pagi — sebagian besar dhaif menurut Dr. Belal Assaad; perlu verifikasi lanjutan</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Prinsip dari Sumber</div>
+    <p>
+      "Laziness is a choice. Kemalasan adalah pilihan. Dan menjadi aktif adalah pilihan." — Dr. Belal Assaad. Nabi ﷺ biasa merencanakan hari-harinya. Seorang Muslim yang sukses menyederhanakan kehidupannya agar pikiran jernih untuk mengambil keputusan yang tepat, termasuk dalam hal keuangan.
+    </p>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- BAB 03 — DZUHUR -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 03</div>
+  <div class="chapter-icon">◑</div>
+  <div class="chapter-title">Dzuhur</div>
+  <div class="chapter-subtitle">
+    Di tengah aktivitas dunia, hentikan sejenak untuk menghadap Allah —<br>
+    shalat Dzuhur, dzikir, dan menjaga keseimbangan dalam makan
+  </div>
+  <div class="chapter-arabic">صَلَاةُ الظُّهْرِ</div>
+</div>
+
+<div class="page">
+
+<h2>Shalat Dzuhur dan Amalan Tengah Hari</h2>
+
+<p class="intro-text">
+  Waktu Dzuhur adalah saat matahari tergelincir ke barat. Di tengah kesibukan dunia, seorang Muslim berhenti sejenak untuk menghadap Penciptanya, membersihkan hati, dan memperbarui niat.
+</p>
+
+<!-- Amalan 15 -->
+<div class="amalan-card">
+  <div class="amalan-number">3.1</div>
+  <div class="amalan-title">Shalat Dzuhur 4 Rakaat</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Allah ﷻ berfirman: "Sesungguhnya shalat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman." — QS. An-Nisa: 103.
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Tambahan</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa menjaga shalat-shalat lima waktu, maka shalat itu menjadi cahaya, bukti, dan penyelamat baginya pada hari kiamat." — Shahih Muslim, Kitab al-Iman, Hadits no. 223 (dari Ummu Salamah).
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 16 -->
+<div class="amalan-card">
+  <div class="amalan-number">3.2</div>
+  <div class="amalan-title">Dzikir dan Istighfar Setelah Shalat Dzuhur</div>
+
+  <p>
+    Dianjurkan membaca tasbih, tahmid, dan istighfar setelah setiap shalat fardhu. Termasuk membaca doa berlindung dari kekafiran dan kefakiran (lihat Bab 02, Amalan 2.5).
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Dzikir setelah shalat: membaca "Subhanallah" 33 kali, "Alhamdulillah" 33 kali, "Allahu Akbar" 33 kali, kemudian "La ilaha illallahu wahdahu la syarika lah, lahul mulku wa lahul hamdu wa huwa 'ala kulli syay'in qadir" 1 kali sebagai penyempurna 100. — Shahih Muslim, Kitab Shalat al-Musafirin, Hadits no. 596.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 17 -->
+<div class="amalan-card">
+  <div class="amalan-number">3.3</div>
+  <div class="amalan-title">Makan dengan Porsi yang Tepat — Sepertiga untuk Makanan</div>
+
+  <div class="arabic-text">
+    مَا مَلَأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ، بِحَسْبِ ابْنِ آدَمَ لُقَيْمَاتٌ يُقِمْنَ صُلْبَهُ، فَإِنْ كَانَ لَا مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ
+  </div>
+
+  <div class="transliteration">
+    Ma mala'a adamiyyun wi'a'an syarran min bathin. Bi hasbi ibni adama luqaimatun yuqimna shulbahu. Fa-in kana la mahalata fa-thuluthun li tha'amihi wa thuluthun li syarabihi wa thuluthun li nafasihi.
+  </div>
+
+  <div class="translation">
+    "Tidaklah anak Adam memenuhi wadah yang lebih buruk dari perut. Cukuplah bagi anak Adam beberapa suapan yang menegakkan tulang punggungnya. Jika harus, maka sepertiga untuk makanannya, sepertiga untuk minumannya, dan sepertiga untuk napasnya."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Sunan at-Tirmidzi, Kitab az-Zuhd, Hadits no. 2380; Sunan Ibnu Majah, Kitab al-At'imah, Hadits no. 3474.
+      <span class="grade grade-hasan">Hasan</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 18 -->
+<div class="amalan-card">
+  <div class="amalan-number">3.4</div>
+  <div class="amalan-title">Larangan Israf (Boros) dalam Makanan dan Minuman</div>
+
+  <div class="quran-box">
+    <div class="quran-arabic">
+      يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ
+    </div>
+    <div class="quran-trans">
+      "Hai anak Adam, pakailah pakaianmu yang indah di setiap (memasuki) masjid. Makan dan minumlah, dan janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebih-lebihan."
+    </div>
+    <div class="quran-ref">— QS. Al-A'raf: 31</div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Tambahan</div>
+    <div class="ref-text">
+      Ustadha Reem Shaikh menekankan: pemborosan tidak hanya terbatas pada makanan, tetapi juga pakaian, ucapan, dan penggunaan sumber daya. Bahkan Ramadan yang seharusnya menjadi bulan spiritualitas sering kali justru menjadi ajang pesta makanan berlebihan.
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Prinsip Penting</div>
+    <p>
+      Jangan sampai perbuatan halal yang dilakukan secara boros menjadi haram karena pemborosannya. Nabi ﷺ bersabda: "Sesungguhnya Allah menyukai hamba yang bertakwa, yang kaya (cukup), dan yang tersembunyi (tidak suka pamer)." — Shahih Muslim no. 2965.
+    </p>
+  </div>
+</div>
+
+<!-- Amalan 19 -->
+<div class="amalan-card">
+  <div class="amalan-number">3.5</div>
+  <div class="amalan-title">Bersyukur atas Nikmat dengan Lisan dan Perbuatan</div>
+
+  <div class="quran-box">
+    <div class="quran-arabic">
+      وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ
+    </div>
+    <div class="quran-trans">
+      "Dan (ingatlah juga) tatkala Tuhanmu memaklumkan: 'Sesungguhnya jika kamu bersyukur, pasti Kami akan menambah (nikmat) kepadamu, dan jika kamu mengingkari (nikmat-Ku), maka sesungguhnya azab-Ku sangat pedih.'"
+    </div>
+    <div class="quran-ref">— QS. Ibrahim: 7</div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Cara Bersyukur (Dr. Belal Assaad)</div>
+    <p>
+      Bersyukur dengan lisan (mengucapkan alhamdulillah), dengan perbuatan (mematuhi perintah Allah), dengan harta (membayar zakat, berinfak, mencari nafkah halal, tidak menghamburkan untuk yang haram, dan tidak berlebihan).
+    </p>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- BAB 04 — ASHAR -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 04</div>
+  <div class="chapter-icon">◐</div>
+  <div class="chapter-title">Ashar</div>
+  <div class="chapter-subtitle">
+    Di sore hari, perkuat ikatan dengan sesama dan Allah —<br>
+    silaturahmi, bertawakal, dan menuntut ilmu
+  </div>
+  <div class="chapter-arabic">صَلَاةُ الْعَصْرِ</div>
+</div>
+
+<div class="page">
+
+<h2>Shalat Ashar dan Amalan Sore Hari</h2>
+
+<p class="intro-text">
+  Waktu Ashar adalah waktu yang dijaga oleh Allah. Nabi ﷺ memperingatkan umatnya agar tidak lalai dari dua shalat: Subuh dan Ashar. Sore hari juga merupakan waktu yang tepat untuk memperkuat hubungan sosial dan meningkatkan ilmu.
+</p>
+
+<!-- Amalan 20 -->
+<div class="amalan-card">
+  <div class="amalan-number">4.1</div>
+  <div class="amalan-title">Shalat Ashar 4 Rakaat</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa yang shalat Ashar, maka ia masuk surga." — Shahih al-Bukhari, Kitab Mawaqit ash-Shalah, Hadits no. 574 (dari Jibril tentang rukun Islam, hadits umum tentang waktu-waktu shalat).
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 21 -->
+<div class="amalan-card">
+  <div class="amalan-number">4.2</div>
+  <div class="amalan-title">Menyambung Silaturahmi</div>
+
+  <p>
+    Silaturahmi (menjaga hubungan baik dengan kerabat dan keluarga) adalah amalan yang sangat dianjurkan karena dapat melapangkan rezeki dan memanjangkan umur.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa yang senang dilapangkan rezekinya dan dipanjangkan umurnya, maka hendaklah ia menyambung tali silaturahmi." — Shahih al-Bukhari, Kitab al-Adab, Hadits no. 5986; Shahih Muslim, Kitab al-Birr, Hadits no. 2557.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Catatan Praktis (Dr. Belal Assaad)</div>
+    <p>
+      Jika tidak bisa menjaga hubungan penuh dengan kerabat yang sulit, jagalah setengah, seperempat, sepersepuluh, atau bahkan hanya sesekali pesan — tetapi jangan memutuskan hubungan sepenuhnya. Yang memutuskan hubungan adalah pihak yang pertama kali memutuskan. Islam tidak mengharuskan kita menjadi korban kekerasan atau pelecehan, tetapi tetap membuka pintu untuk hubungan yang sehat.
+    </p>
+  </div>
+</div>
+
+<!-- Amalan 22 -->
+<div class="amalan-card">
+  <div class="amalan-number">4.3</div>
+  <div class="amalan-title">Bertawakal Disertai Ikhtiar (Asbab)</div>
+
+  <p>
+    Bertawakal kepada Allah harus disertai dengan penggunaan sarana dan sumber daya yang Allah berikan. Tidak boleh hanya pasrah tanpa usaha.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda tentang burung: "Kalau kalian benar-benar bertawakal kepada Allah dengan sebenar-benarnya, niscaya Dia akan memberi rezeki kepada kalian sebagaimana Dia memberi rezeki kepada burung; ia pergi di pagi hari dalam keadaan lapar dan kembali di sore hari dalam keadaan kenyang." — Sunan at-Tirmidzi, Hadits no. 2344; Sunan Ibnu Majah, Hadits no. 4164.
+      <span class="grade grade-hasan">Hasan</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Catatan Penting</div>
+    <p>
+      Dr. Belal Assaad mengingatkan: perhatikan hadits ini — burung tidak diam di sarangnya! Ia terbang, bekerja, berusaha. Tawakal bukan berarti duduk diam tanpa usaha. Nabi ﷺ juga bersabda: "Ikatlah untamu, lalu bertawakallah kepada Allah." — Sunan at-Tirmidzi no. 2517.
+      <span class="grade grade-hasan">Hasan</span>
+    </p>
+  </div>
+</div>
+
+<!-- Amalan 23 -->
+<div class="amalan-card">
+  <div class="amalan-number">4.4</div>
+  <div class="amalan-title">Menuntut Ilmu Secara Konsisten</div>
+
+  <p>
+    Menuntut ilmu adalah kewajiban setiap Muslim. Bahkan 10-15 menit setiap hari secara konsisten akan memberikan dampak yang luar biasa dalam jangka panjang. Satu ide dapat mengubah arah keuangan dan kehidupan seseorang.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Menuntut ilmu itu wajib bagi setiap Muslim." — Sunan Ibnu Majah, Kitab al-Muqaddimah, Hadits no. 224.
+      <span class="grade grade-hasan">Hasan</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Catatan dari Dr. Belal Assaad</div>
+    <p>
+      Seorang Muslim wajib mempelajari hukum halal-haram dalam mencari nafkah, berinvestasi, dan membelanjakan harta sebelum terjun ke dunia keuangan. Apa yang halal? Apa yang haram? Siapa yang berhak atas hartamu? Berapa zakatnya? Semua ini harus dipelajari.
+    </p>
+  </div>
+</div>
+
+<!-- Amalan 24 -->
+<div class="amalan-card">
+  <div class="amalan-number">4.5</div>
+  <div class="amalan-title">Menjaga Amanah dan Catatan Utang</div>
+
+  <p>
+    Islam sangat menekankan pentingnya menulis utang dan transaksi, serta menjaga amanah. Ayat terpanjang dalam Al-Qur'an secara khusus membahas hal ini.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      QS. Al-Baqarah: 282 — ayat terpanjang dalam Al-Qur'an yang membahas tentang: (1) kewajiban menulis utang, (2) mendapatkan penulis yang independen, (3) mendiktekan secara detail, (4) dua orang saksi yang adil, (5) tidak boleh menolak menjadi saksi, (6) mencantumkan tanggal jatuh tempo, (7) tidak wajib menulis transaksi tunai tetapi dianjurkan.
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Tambahan</div>
+    <div class="ref-text">
+      Nabi ﷺ menolak menshalatkan jenazah seorang sahabat yang memiliki utang dan tidak ada yang menjamin pembayarannya. — Sunan Abu Dawud, Kitab al-Washaya, Hadits no. 2875; Sunan Ibnu Majah.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Catatan Praktis (Dr. Belal Assaad)</div>
+    <p>
+      Jika memiliki utang, buatlah wasiat agar ada yang melunasi setelah kematian. Jangan menyembunyikan informasi utang dari pasangan — karena pasangan dan anak-anak memiliki hak waris yang perlu mereka ketahui.
+    </p>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- BAB 05 — MAGHRIB -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 05</div>
+  <div class="chapter-icon">◐</div>
+  <div class="chapter-title">Maghrib</div>
+  <div class="chapter-subtitle">
+    Saat senja tiba, kembali kepada Allah —<br>
+    shalat Maghrib, dzikir petang, dan mempererat ikatan keluarga
+  </div>
+  <div class="chapter-arabic">صَلَاةُ الْمَغْرِبِ</div>
+</div>
+
+<div class="page">
+
+<h2>Shalat Maghrib dan Amalan Petang Hari</h2>
+
+<p class="intro-text">
+  Waktu Maghrib adalah waktu yang singkat tetapi penuh berkah. Matahari telah terbenam dan hari mulai gelap — saat yang tepat untuk bermuhasabah, berdzikir, dan menikmati nikmat Allah dengan bersyukur.
+</p>
+
+<!-- Amalan 25 -->
+<div class="amalan-card">
+  <div class="amalan-number">5.1</div>
+  <div class="amalan-title">Shalat Maghrib 3 Rakaat</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Shalat Maghrib 3 rakaat fardhu — disepakati seluruh ulama berdasarkan ijma' dan hadits-hadits mutawatir tentang waktu shalat. Termasuk shalat yang tidak boleh ditinggalkan.
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 26 -->
+<div class="amalan-card">
+  <div class="amalan-number">5.2</div>
+  <div class="amalan-title">Dzikir Petang</div>
+
+  <p>
+    Dzikir petang dibaca setelah shalat Ashar hingga Maghrib, dan setelah Maghrib hingga Isya. Dzikir ini merupakan benteng spiritual bagi seorang Muslim.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa membaca dzikir pagi dan petang, maka ia mendapat perlindungan dari Allah." Terkait dengan dzikir-dzikir yang diriwayatkan dalam Shahih Muslim no. 2724 (Hadits Fatimah tentang tasbih sebelum tidur) dan dzikir-dzikir lain yang terdapat dalam kitab Hisnul Muslim.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="context-note">
+    Rincian bacaan dzikir petang spesifik <span class="flag-verify">Perlu dirujuk dari kitab Hisnul Muslim atau Al-Adzkar karya Imam An-Nawawi — detail bacaan tidak disebutkan dalam sumber referensi ini</span>.
+  </div>
+</div>
+
+<!-- Amalan 27 -->
+<div class="amalan-card">
+  <div class="amalan-number">5.3</div>
+  <div class="amalan-title">Berbuka Puasa (di Bulan Ramadan) dan Makan Malam dengan Sederhana</div>
+
+  <p>
+    Nabi ﷺ mengajarkan untuk berbuka dengan yang sederhana — kurma dan air. Prinsip yang sama berlaku untuk makan malam sehari-hari: makan secukupnya, tidak berlebihan.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Apabila salah seorang dari kalian berbuka, maka hendaklah ia berbuka dengan kurma, karena kurma itu berkah. Jika tidak mendapatkan kurma, maka dengan air, karena air itu menyucikan." — Sunan at-Tirmidzi, Kitab ash-Shawm, Hadits no. 695; Sunan Abu Dawud, Kitab ash-Shawm, Hadits no. 2355.
+      <span class="grade grade-hasan">Hasan</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Prinsip Zuhud dalam Makan</div>
+    <p>
+      Ustadha Reem Shaikh mengingatkan: "Kita tidak makan untuk bertahan hidup lagi. Kita makan karena makan telah menjadi aktivitas, sesuatu yang kita nikmati. Setiap pertemuan sosial dikelilingi oleh makanan. Setiap aktivitas adalah tentang berapa banyak yang bisa kita makan." Kita harus mengembalikan makan pada fungsinya: menjaga kesehatan dan bertahan hidup.
+    </p>
+  </div>
+</div>
+
+<!-- Amalan 28 -->
+<div class="amalan-card">
+  <div class="amalan-number">5.4</div>
+  <div class="amalan-title">Menjaga Hubungan Keluarga di Waktu Sore</div>
+
+  <p>
+    Waktu sore adalah waktu yang tepat untuk berkumpul dengan keluarga, mempererat ikatan, dan memenuhi hak-hak mereka.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Mulailah dari orang-orang yang menjadi tanggunganmu." — Shahih al-Bukhari, Kitab an-Nafaqat, Hadits no. 5354.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Prioritas</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Satu dinar yang engkau infakkan di jalan Allah, satu dinar yang engkau infakkan untuk memerdekakan budak, satu dinar yang engkau berikan kepada orang miskin, dan satu dinar yang engkau nafkahkan kepada keluargamu — yang paling besar pahalanya adalah yang engkau nafkahkan kepada keluargamu." — Shahih Muslim, Kitab az-Zakat, Hadits no. 996.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- BAB 06 — ISYA -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 06</div>
+  <div class="chapter-icon">☽</div>
+  <div class="chapter-title">Isya</div>
+  <div class="chapter-subtitle">
+    Malam hari adalah waktu untuk beribadah, bersedekah,<br>
+    dan mempersiapkan diri untuk kembali kepada Allah
+  </div>
+  <div class="chapter-arabic">صَلَاةُ الْعِشَاءِ</div>
+</div>
+
+<div class="page">
+
+<h2>Shalat Isya dan Amalan Malam Hari</h2>
+
+<p class="intro-text">
+  Shalat Isya berjamaah memiliki pahala seperti shalat setengah malam. Setelah Isya, waktu malam adalah kesempatan untuk berinfak, bersedekah, dan memperdalam hubungan dengan Allah sebelum tidur.
+</p>
+
+<!-- Amalan 29 -->
+<div class="amalan-card">
+  <div class="amalan-number">6.1</div>
+  <div class="amalan-title">Shalat Isya Berjamaah</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa yang shalat Isya berjamaah, maka seolah-olah ia telah shalat separuh malam. Dan barangsiapa yang shalat Subuh berjamaah, maka seolah-olah ia telah shalat semalam penuh." — Shahih Muslim, Kitab al-Masajid, Hadits no. 656.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 30 -->
+<div class="amalan-card">
+  <div class="amalan-number">6.2</div>
+  <div class="amalan-title">Shalat Rawatib Ba'diyah Isya</div>
+
+  <p>
+    Dianjurkan shalat sunnah 2 rakaat setelah shalat Isya. Nabi ﷺ tidak pernah meninggalkan 2 rakaat setelah Isya, baik dalam perjalanan maupun di rumah.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Aisyah رضي الله عنها berkata: "Nabi ﷺ tidak pernah meninggalkan 2 rakaat setelah Isya." — Shahih al-Bukhari, Kitab at-Tatawwu', Hadits no. 1174; Shahih Muslim, Kitab Shalat al-Musafirin, Hadits no. 730.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 31 -->
+<div class="amalan-card">
+  <div class="amalan-number">6.3</div>
+  <div class="amalan-title">Infak dan Sedekah</div>
+
+  <p>
+    Sedekah adalah salah satu amalan terpenting yang dapat dilakukan seorang Muslim. Allah menjanjikan untuk melipatgandakan setiap infak di jalan-Nya.
+  </p>
+
+  <div class="quran-box">
+    <div class="quran-arabic">
+      مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ أَضْعَافًا كَثِيرَةً
+    </div>
+    <div class="quran-trans">
+      "Siapakah yang mau meminjami Allah pinjaman yang baik, maka Allah akan melipatgandakan (balasan) pinjaman itu untuknya dengan lipat ganda yang banyak."
+    </div>
+    <div class="quran-ref">— QS. Al-Baqarah: 245</div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Sedekah tidak mengurangi harta." — Shahih Muslim, Kitab az-Zakat, Hadits no. 2588.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Tambahan</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Barangsiapa yang memudahkan urusan orang yang kesulitan, Allah akan memudahkan urusannya di dunia dan di akhirat." — Shahih Muslim, Kitab adz-Dzikr, Hadits no. 2699.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 32 -->
+<div class="amalan-card">
+  <div class="amalan-number">6.4</div>
+  <div class="amalan-title">Sedekah Terbaik</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Sedekah terbaik adalah yang diberikan ketika dalam keadaan sehat, kikir (enggan), takut miskin, dan berharap kaya. Dan janganlah engkau menunda-nunda hingga nyawa sampai di kerongkongan, lalu engkau berkata: 'Untuk fulan sekian, dan untuk fulan sekian,' padahal hartanya sudah menjadi milik fulan (ahli waris)." — Shahih al-Bukhari, Kitab az-Zakat, Hadits no. 1421; Shahih Muslim, Kitab az-Zakat, Hadits no. 1033.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Tangan yang Memberi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Tangan yang di atas (memberi) lebih baik dari tangan yang di bawah (menerima)." — Shahih al-Bukhari, Kitab az-Zakat, Hadits no. 1427; Shahih Muslim, Kitab az-Zakat, Hadits no. 1033.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 33 -->
+<div class="amalan-card">
+  <div class="amalan-number">6.5</div>
+  <div class="amalan-title">Zakat — Penyuci Harta</div>
+
+  <div class="quran-box">
+    <div class="quran-arabic">
+      خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا
+    </div>
+    <div class="quran-trans">
+      "Ambillah zakat dari harta mereka, guna membersihkan dan menyucikan mereka."
+    </div>
+    <div class="quran-ref">— QS. At-Tawbah: 103</div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Dr. Belal Assaad menjelaskan: zakat membersihkan harta. Ketika ada sebagian harta haram yang masuk ke dalam harta kita (yang tidak bisa dihindari), zakat menyucikannya. Tanpa zakat, harta tidak mendapat keberkahan (barakah) dan tidak diberkahi.
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 34 -->
+<div class="amalan-card">
+  <div class="amalan-number">6.6</div>
+  <div class="amalan-title">Prioritas Nafkah: Keluarga Terlebih Dahulu</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Sedekah terbaik adalah dari apa yang mencukupi (sisa kebutuhan). Dan mulailah dari orang-orang yang menjadi tanggunganmu." — Shahih al-Bukhari, Kitab an-Nafaqat, Hadits no. 5355; Shahih Muslim, Kitab az-Zakat, Hadits no. 1034.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi Prioritas Lengkap</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Satu dinar yang engkau infakkan di jalan Allah, satu dinar yang engkau infakkan untuk memerdekakan budak, satu dinar yang engkau berikan kepada orang miskin, dan satu dinar yang engkau nafkahkan kepada keluargamu — yang paling besar pahalanya adalah yang engkau nafkahkan kepada keluargamu." — Shahih Muslim, Kitab az-Zakat, Hadits no. 996.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Catatan dari Dr. Belal Assaad</div>
+    <p>
+      Adalah haram mengabaikan tanggungan keluarga bahkan di nama sedekah kepada orang lain. Istri dan anak-anak memiliki prioritas. Jika seorang Muslim meninggal, ia harus memastikan keluarganya memiliki sumber daya yang cukup — QS. An-Nisa: 9 mengingatkan agar tidak meninggalkan anak-anak yang lemah tanpa perlindungan.
+    </p>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- BAB 07 — TIDUR -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Bab 07</div>
+  <div class="chapter-icon">✦</div>
+  <div class="chapter-title">Tidur</div>
+  <div class="chapter-subtitle">
+    Mengakhiri hari dengan dzikir, muhasabah, dan pasrah kepada Allah —<br>
+    mempersiapkan diri untuk "kematian kecil" dan bangun kembali di sepertiga malam
+  </div>
+  <div class="chapter-arabic">النَّوْمُ</div>
+</div>
+
+<div class="page">
+
+<h2>Persiapan Tidur dan Amalan Malam</h2>
+
+<p class="intro-text">
+  Tidur adalah saudara kematian. Nabi ﷺ mengajarkan kita untuk mempersiapkan tidur seolah-olah kita tidak akan bangun kembali. Berikut adalah amalan-amalan yang dianjurkan sebelum tidur.
+</p>
+
+<!-- Amalan 35 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.1</div>
+  <div class="amalan-title">Wudhu Sebelum Tidur</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda kepada Al-Bara' bin Azib: "Apabila engkau hendak tidur, maka berwudhulah sebagaimana wudhumu untuk shalat." — Shahih al-Bukhari, Kitab Bad' al-Khalq, Hadits no. 247; Shahih Muslim, Kitab az-Zuhd, Hadits no. 2710.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 36 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.2</div>
+  <div class="amalan-title">Tidur di Sisi Kanan</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda kepada Al-Bara' bin Azib: "...lalu berbaringlah di atas sisi kananmu." — Shahih al-Bukhari, Kitab Bad' al-Khalq, Hadits no. 247; Shahih Muslim, Kitab az-Zuhd, Hadits no. 2710.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 37 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.3</div>
+  <div class="amalan-title">Doa Sebelum Tidur</div>
+
+  <div class="arabic-text">
+    اَللّٰهُمَّ بِاسْمِكَ أَمُوْتُ وَأَحْيَا
+  </div>
+
+  <div class="transliteration">
+    Allahumma bismika amutu wa ahya.
+  </div>
+
+  <div class="translation">
+    "Ya Allah, dengan nama-Mu aku mati dan aku hidup."
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Shahih al-Bukhari, Kitab Da'awat, Hadits no. 6324; Shahih Muslim, Kitab ad-Dua, Hadits no. 2711.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 38 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.4</div>
+  <div class="amalan-title">Membaca Ayat Kursi Sebelum Tidur</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Apabila engkau tidur di tempat tidurmu, bacalah Ayat Kursi (QS. Al-Baqarah: 255), maka engkau akan senantiasa dijaga oleh Allah, dan setan tidak akan mendekatimu hingga pagi." — Shahih al-Bukhari, Kitab Bad' al-Khalq, Hadits no. 2311 (dari Abu Hurairah رضي الله عنه).
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 39 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.5</div>
+  <div class="amalan-title">Membaca Surat Al-Ikhlas, Al-Falaq, dan An-Nas</div>
+
+  <p>
+    Nabi ﷺ membaca ketiga surat ini sebelum tidur, meniupkannya ke telapak tangan, dan mengusapkannya ke seluruh tubuh yang mampu dijangkau, dilakukan sebanyak 3 kali.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Aisyah رضي الله عنها berkata: "Setiap malam sebelum tidur, Nabi ﷺ mengumpulkan kedua telapak tangannya, meniupkan padanya (membaca) Qul Huwallahu Ahad, Qul A'udzu Rabbil Falaq, dan Qul A'udzu Rabbinnas, lalu mengusapkannya ke wajah dan tubuhnya sebanyak yang mampu." — Shahih al-Bukhari, Kitab Fadhail al-Qur'an, Hadits no. 5017; Shahih Muslim, Kitab Salam, Hadits no. 2192.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 40 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.6</div>
+  <div class="amalan-title">Tasbih Sebelum Tidur</div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ mengajarkan Fatimah رضي الله عنها dan Ali رضي الله عنه untuk membaca Subhanallah 33 kali, Alhamdulillah 33 kali, dan Allahu Akbar 34 kali sebelum tidur. — Shahih al-Bukhari, Kitab Fadhail ash-Shahabah, Hadits no. 3705; Shahih Muslim, Kitab adz-Dzikr, Hadits no. 2727.
+      <span class="grade grade-shahih">Shahih</span>
+    </div>
+  </div>
+</div>
+
+<!-- Amalan 41 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.7</div>
+  <div class="amalan-title">Tidur dalam Keadaan Zuhud — Melepas Ikatan Dunia</div>
+
+  <p>
+    Sebelum tidur, seorang Muslim dianjurkan untuk melepas semua ikatan dunia dari hatinya. Tidur adalah saat yang tepat untuk mengingat bahwa kita hanyalah musafir di dunia ini.
+  </p>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Nabi ﷺ bersabda: "Apa urusanku dengan dunia? Aku hanyalah seperti pengendara yang berteduh di bawah pohon, lalu pergi meninggalkannya." — Sunan at-Tirmidzi, Kitab az-Zuhd, Hadits no. 2377.
+      <span class="grade grade-hasan">Hasan Shahih</span>
+    </div>
+  </div>
+
+  <div class="principle-box">
+    <div class="principle-label">Prinsip Zuhud</div>
+    <p>
+      Ustadha Reem Shaikh menjelaskan: "Zuhud bukan berarti tidak memiliki apa pun. Zuhud adalah ketika apa yang di tangan Allah lebih kuat di hatimu daripada apa yang di tanganmu. Dan ketika musibah menimpamu, engkau lebih berharap pada pahala musibah daripada pada benda yang hilang." — Umar bin Abdul Aziz, dinukil dalam Madarij as-Salikin karya Ibnu Qayyim.
+    </p>
+  </div>
+</div>
+
+<!-- Amalan 42 -->
+<div class="amalan-card">
+  <div class="amalan-number">7.8</div>
+  <div class="amalan-title">Muhasabah — Evaluasi Diri Sebelum Tidur</div>
+
+  <p>
+    Sebelum menutup mata, seorang Muslim dianjurkan untuk mengevaluasi hari yang telah berlalu: amalan apa yang telah dikerjakan, dosa apa yang perlu ditaubati, dan niat apa yang perlu diperbaiki untuk hari esok.
+  </p>
+
+  <div class="principle-box">
+    <div class="principle-label">Pertanyaan Muhasabah</div>
+    <p>
+      Tanyakan pada diri sendiri sebelum tidur: Apakah hari ini aku sudah menjalankan kewajiban shalat lima waktu? Apakah aku sudah bersyukur atas nikmat Allah? Apakah aku sudah berbuat baik kepada keluarga dan sesama? Apakah ada hak orang lain yang belum aku tunaikan? Apakah aku sudah menjaga lisan dan pandanganku?
+    </p>
+  </div>
+
+  <div class="reference-block">
+    <div class="ref-label">Referensi</div>
+    <div class="ref-text">
+      Umar bin Khattab رضي الله عنه berkata: "Hisablah (evaluasilah) diri kalian sebelum kalian dihisab." — Riwayat at-Tirmidzi dan dinilai sebagai perkataan sahabat yang masyhur.
+    </div>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+<p style="text-align: center; font-style: italic; color: var(--text-muted); margin-top: 1cm;">
+  Siklus telah tertutup — dari bangun tidur hingga tidur kembali.<br>
+  Setiap nafas, setiap langkah, setiap detak jantung — hanya untuk Allah.
+</p>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- LAMPIRAN 1: PRINSIP ZUHD -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Lampiran I</div>
+  <div class="chapter-icon">✧</div>
+  <div class="chapter-title">Prinsip Zuhud</div>
+  <div class="chapter-subtitle">
+    Panduan menjalani kehidupan dunia dengan hati yang terikat kepada Allah —<br>
+    berdasarkan ceramah Ustadha Reem Shaikh tentang Islamic Minimalism
+  </div>
+</div>
+
+<div class="page">
+
+<h2>Prinsip Zuhd dalam Kehidupan Sehari-hari</h2>
+
+<p class="intro-text">
+  Zuhud (minimalisme Islam) bukan tentang memiliki sesedikit mungkin, melainkan tentang melepas keterikatan hati dari dunia dan mengikatkannya kepada Allah. Berikut adalah prinsip-prinsip utama yang disarikan dari ceramah Ustadha Reem Shaikh.
+</p>
+
+<h3>1. Definisi Zuhud</h3>
+
+<div class="principle-box">
+  <div class="principle-label">Definisi</div>
+  <p>
+    "Definisi utama minimalisme dari perspektif spiritual Islam adalah: pelepasan keterikatan dari segala sesuatu yang berhubungan dengan dunia, dan keterikatan pada segala sesuatu yang mendekatkan kita kepada Allah Subhanahu wa Ta'ala." — Ustadha Reem Shaikh
+  </p>
+</div>
+
+<h3>2. Zuhud Bukan Kemiskinan Material</h3>
+
+<p>
+  Zuhud bukan berarti tidak memiliki apa pun. Seseorang yang sangat kaya bisa tetap zuhud jika hartanya digunakan untuk mendekatkan diri kepada Allah. Sebaliknya, seseorang yang sangat miskin bisa jadi dunia sekali jika hatinya terikat pada dunia.
+</p>
+
+<div class="hadith-box">
+  <div class="hadith-trans">
+    "Kun fid-dunya ka-annaka gharibun aw 'abiru sabil" — "Jadilah engkau di dunia seakan-akan engkau orang asing atau musafir di jalan."
+  </div>
+  <div class="hadith-ref">— Shahih al-Bukhari no. 6416</div>
+</div>
+
+<h3>3. Teladan Nabi ﷺ — Hidup Seperti Musafir</h3>
+
+<div class="narrative-box">
+  <div class="narrative-title">Kisah: Nabi ﷺ Tidur di Tikar Kasar</div>
+  <p>
+    Abdullah bin Mas'ud رضي الله عنه menawarkan untuk memberi alas yang lebih nyaman di tempat tidur Nabi ﷺ. Nabi ﷺ menjawab: "Apa urusanku dengan dunia? Aku hanyalah seperti pengendara yang berteduh di bawah pohon, lalu pergi meninggalkannya." — Sunan at-Tirmidzi no. 2377.
+  </p>
+</div>
+
+<div class="narrative-box">
+  <div class="narrative-title">Kisah: Makan Kurma dan Air Selama 3 Bulan</div>
+  <p>
+    Sayidah Aisyah رضي الله عنها menceritakan kepada keponakannya bahwa kadang-kadang 3 bulan berlalu tanpa ada api yang dinyalakan di rumah Nabi ﷺ untuk memasak. Mereka bertahan hidup hanya dengan kurma dan air. — Shahih al-Bukhari no. 3562; Shahih Muslim no. 2970.
+  </p>
+</div>
+
+<h3>4. Tidak Ekstrem — Keseimbangan Islam</h3>
+
+<div class="hadith-box">
+  <div class="hadith-trans">
+    "Al-mal as-salih li ar-rajil as-salih" — "Harta yang halal itu baik untuk orang yang shaleh."
+  </div>
+  <div class="hadith-ref">— Riwayat Ahmad; Sunan an-Nasa'i. <span class="grade grade-hasan">Hasan</span></div>
+</div>
+
+<p>
+  Nabi ﷺ bersabda kepada sahabat yang menolak hadiah: harta yang halal memang baik untuk orang shaleh, karena ia akan menggunakannya untuk mendekatkan diri kepada Allah. Islam adalah agama keseimbangan — tidak di kemiskinan ekstrem dan tidak di kemewahan berlebihan.
+</p>
+
+<h3>5. Kekayaan Para Sahabat</h3>
+
+<p>
+  Dari 10 sahabat yang dijamin masuk surga, 7 di antaranya adalah orang-orang yang sangat kaya. Di antaranya:
+</p>
+
+<ul>
+  <li><strong>Utsman bin Affan</strong> رضي الله عنه — mendanai sepertiga pasukan Perang Tabuk</li>
+  <li><strong>Abdurrahman bin Auf</strong> رضي الله عنه — kekayaannya diperkirakan setara ~800 juta USD</li>
+  <li><strong>Abu Bakr ash-Shiddiq</strong> رضي الله عنه — memerdekakan banyak budak Muslim dengan hartanya</li>
+  <li><strong>Sa'd bin Abi Waqqash</strong> رضي الله عنه — memberikan hadiah setiap hari kepada Nabi ﷺ selama 10 tahun (3.650 hari)</li>
+  <li><strong>Zubair bin al-Awwam</strong> رضي الله عنه — meninggalkan kekayaan yang sangat besar</li>
+</ul>
+
+<p>
+  <strong>Persatuan mereka:</strong> Tidak satupun dari mereka yang terikat hatinya pada harta. Jika mereka punya harta, mereka gunakan untuk mendekatkan diri kepada Allah. Jika tidak punya, mereka gunakan waktunya untuk mendekatkan diri kepada Allah.
+</p>
+
+<h3>6. Tanda Keterikatan pada Dunia</h3>
+
+<div class="principle-box">
+  <div class="principle-label">Ujian Keterikatan</div>
+  <p>
+    Bayangkan sesuatu yang sangat kamu cintai di dunia ini — benda, posisi, gelar, pasangan. Bayangkan Allah mengambilnya besok. Bagaimana reaksimu? Jika kamu putus asa dan mengeluh, maka itulah tanda keterikatanmu pada dunia. Jika kamu bersabar dan ridha dengan ketetapan Allah, maka itulah tanda keterikatanmu kepada Allah.
+  </p>
+</div>
+
+<h3>7. Allah Tidak Menyukai Orang yang Boros</h3>
+
+<div class="quran-box">
+  <div class="quran-arabic">
+    وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ
+  </div>
+  <div class="quran-trans">
+    "Dan janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebih-lebihan."
+  </div>
+  <div class="quran-ref">— QS. Al-A'raf: 31</div>
+</div>
+
+<p>
+  Pemborosan tidak hanya terbatas pada makanan. Pakaian yang tidak dipakai, makanan yang dibuang, ucapan yang sia-sia, pengeluaran yang tidak perlu — semua ini termasuk dalam kategori israf. Ustadha Reem memberikan tip praktis: gantung semua hanger di lemari secara terbalik. Di akhir tahun, hanger yang masih terbalik menunjukkan pakaian yang tidak pernah kamu pakai — berikan kepada yang membutuhkan.
+</p>
+
+<h3>8. Cara Mencapai Zuhud</h3>
+
+<ol>
+  <li><strong>Qana'ah (Rasa Cukup):</strong> "Kekayaan bukan karena memiliki banyak harta, tetapi kekayaan adalah kekayaan hati (qana'ah)." — Shahih al-Bukhari no. 6446; Shahih Muslim no. 1051</li>
+  <li><strong>Bertahap:</strong> Lakukan perubahan secara bertahap, bukan sekaligus. Seperti menambah shalat sunnah satu per satu</li>
+  <li><strong>Identifikasi keterikatan:</strong> Kenali apa yang paling kamu takutkan kehilangannya — itulah yang paling kamu sembah selain Allah</li>
+  <li><strong>Ubah niat:</strong> Ubah niat dari "untuk diriku sendiri" menjadi "untuk mendekatkan diri kepada Allah"</li>
+  <li><strong>Doa:</strong> Minta kepada Allah untuk menghilangkan keterikatan dunia dari hatimu</li>
+</ol>
+
+<div class="reference-block">
+  <div class="ref-label">Referensi Penutup</div>
+  <div class="ref-text">
+    Nabi ﷺ bersabda: "Barangsiapa yang melepas keterikatannya dari dunia, maka Allah akan mencintainya. Dan barangsiapa yang melepas keterikatannya dari apa yang ada di tangan manusia, maka manusia akan mencintainya." — Ustadha Reem Shaikh mengutip hadits ini sebagai penutup ceramahnya.
+    <span class="flag-verify">Perlu verifikasi: hadits ini disebutkan dalam transkrip ceramah tanpa nomor hadits spesifik — perlu dirujuk dari sumber hadits primer</span>
+  </div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- LAMPIRAN 2: 8 CARA MENINGKATKAN KEKAYAAN -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Lampiran II</div>
+  <div class="chapter-icon">◈</div>
+  <div class="chapter-title">8 Cara Meningkatkan Kekayaan</div>
+  <div class="chapter-subtitle">
+    dan Kualitas Hidup dalam Islam —<br>
+    berdasarkan ceramah Dr. Belal Assaad
+  </div>
+</div>
+
+<div class="page">
+
+<h2>8 Cara Meningkatkan Kekayaan dan Kualitas Hidup</h2>
+
+<p class="intro-text">
+  Dr. Belal Assaad menjelaskan bahwa Islam tidak melarang kekayaan — justru mendorongnya. Tujuh dari sepuluh sahabat yang dijamin masuk surga adalah orang-orang yang sangat kaya. Berikut adalah delapan cara Islami untuk meningkatkan kekayaan dan kualitas hidup.
+</p>
+
+<div class="quran-box">
+  <div class="quran-arabic">
+    مَنْ عَمِلَ صَالِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ
+  </div>
+  <div class="quran-trans">
+    "Barangsiapa mengerjakan amal saleh, baik laki-laki maupun perempuan dalam keadaan beriman, maka sesungguhnya akan Kami berikan kepadanya kehidupan yang baik dan sesungguhnya akan Kami beri balasan kepada mereka dengan pahala yang lebih baik dari apa yang telah mereka kerjakan."
+  </div>
+  <div class="quran-ref">— QS. An-Nahl: 97</div>
+</div>
+
+<h3>Cara 1: Bertakwa kepada Allah</h3>
+
+<div class="quran-box">
+  <div class="quran-arabic">
+    وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ
+  </div>
+  <div class="quran-trans">
+    "Dan barangsiapa bertakwa kepada Allah, niscaya Dia akan mengadakan baginya jalan keluar. Dan Dia akan memberinya rezeki dari arah yang tidak disangka-sangka."
+  </div>
+  <div class="quran-ref">— QS. At-Talaq: 2–3</div>
+</div>
+
+<h3>Cara 2: Proaktif dan Tidak Menunda</h3>
+<p>Memulai hari lebih awal, tidak menunda pekerjaan. Kemalasan adalah pilihan — keaktifan juga pilihan.</p>
+
+<h3>Cara 3: Berpikir Positif dan Merencanakan</h3>
+<p>Nabi ﷺ biasa merencanakan harinya. Optimisme dan perencanaan adalah bagian dari ajaran Islam.</p>
+
+<h3>Cara 4: Bertawakal Disertai Ikhtiar</h3>
+<p>"Ikatlah untamu, lalu bertawakallah." Bertawakal tanpa usaha adalah haram dalam Islam.</p>
+
+<h3>Cara 5: Istighfar dan Dzikir Secara Konsisten</h3>
+<p>"Barangsiapa yang berpaling dari mengingat-Ku, maka sesungguhnya baginya penghidupan yang sempit." — QS. Thaha: 124</p>
+
+<h3>Cara 6: Menyambung Silaturahmi</h3>
+<p>"Barangsiapa yang senang dilapangkan rezekinya dan dipanjangkan umurnya, maka hendaklah ia menyambung tali silaturahmi." — Shahih al-Bukhari no. 5986</p>
+
+<h3>Cara 7: Bersyukur</h3>
+<p>"Sesungguhnya jika kamu bersyukur, pasti Kami akan menambah (nikmat) kepadamu." — QS. Ibrahim: 7</p>
+
+<h3>Cara 8: Sedekah dan Infak</h3>
+<p>"Sedekah tidak mengurangi harta." — Shahih Muslim no. 2588. Tangan yang memberi lebih baik dari yang menerima.</p>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- LAMPIRAN 3: 10 PENYEBAB BERKURANGNYA REZEKI -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Lampiran III</div>
+  <div class="chapter-icon">◆</div>
+  <div class="chapter-title">10 Penyebab Berkurangnya Rezeki</div>
+  <div class="chapter-subtitle">
+    dan Kualitas Hidup —<br>
+    berdasarkan ceramah Dr. Belal Assaad
+  </div>
+</div>
+
+<div class="page">
+
+<h2>10 Penyebab Berkurangnya Rezeki dan Kualitas Hidup</h2>
+
+<p class="intro-text">
+  Dr. Belal Assaad merangkum 10 penyebab utama berkurangnya rezeki dan kualitas hidup menurut para ulama. Daftar ini merupakan cerminan dari 8 cara meningkatkan kekayaan.
+</p>
+
+<table class="ref-table">
+  <thead>
+    <tr>
+      <th style="width: 5%">No.</th>
+      <th style="width: 25%">Penyebab</th>
+      <th style="width: 45%">Penjelasan</th>
+      <th style="width: 25%">Referensi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>Kemalasan</strong> (الكَسَل)</td>
+      <td>Mengandalkan rezeki datang tanpa usaha. Seperti orang yang berkata "rezeki akan datang sendiri" tanpa mau bergerak.</td>
+      <td>Hadits burung — at-Tirmidzi no. 2344</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>Israf dan Pemborosan</strong> (الإِسْرَاف)</td>
+      <td>Berlebihan dalam pengeluaran di luar kemampuan. Membeli barang melebihi kebutuhan hanya karena mengikuti gaya hidup orang yang lebih kaya.</td>
+      <td>QS. Al-A'raf: 31; QS. Al-Isra: 26-27</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>Dosa yang Berulang</strong> (الإِصْرَار عَلَى المَعْصِيَة)</td>
+      <td>Dosa yang terus-menerus dan diakumulasikan memiliki pengaruh terhadap keberkahan rezeki dan kualitas hidup.</td>
+      <td>Konsep keberkahan (barakah) dalam syariat</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>Kufur Nikmat</strong> (كُفْرُ النِّعْمَة)</td>
+      <td>Tidak bersyukur dan mengingkari nikmat Allah, termasuk bersyukur kepada manusia tetapi melupakan Allah.</td>
+      <td>QS. Ibrahim: 7</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><strong>Kekikiran</strong> (البُخْل)</td>
+      <td>Tidak memberikan hak diri, keluarga, dan orang lain dari hartanya. Kikir berarti tidak memenuhi kebutuhan minimum.</td>
+      <td>QS. Muhammad: 38</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><strong>Takhayul</strong> (الخُرَافَات)</td>
+      <td>Percaya takhayul, ramalan, dan keyakinan sesat untuk meningkatkan kekayaan.</td>
+      <td>Larangan syirik dan tathayyur</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><strong>Meninggalkan Zakat</strong> (تَرْكُ الزَّكَاة)</td>
+      <td>Zakat menyucikan harta dan mendatangkan keberkahan. Tanpa zakat, harta tidak diberkahi.</td>
+      <td>QS. At-Tawbah: 103</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><strong>Meninggalkan Kewajiban</strong> (تَرْكُ الفَرَائِض)</td>
+      <td>Meninggalkan shalat, puasa, dan kewajiban lainnya mengurangi keberkahan hidup.</td>
+      <td>Konsekuensi meninggalkan kewajiban</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><strong>Penghasilan Haram</strong> (الكَسْبُ الحَرَام)</td>
+      <td>Mencari penghasilan dari sumber yang haram tanpa peduli — riba, penipuan, suap, dll.</td>
+      <td>Shahih Muslim no. 1015</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><strong>Memutuskan Silaturahmi</strong> (قَطْعُ الرَّحِم)</td>
+      <td>Memutuskan hubungan keluarga secara sengaja dan tanpa alasan yang dibenarkan syariat.</td>
+      <td>Shahih al-Bukhari no. 5986; Shahih Muslim no. 2557</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- LAMPIRAN 4: DOA HARIAN LENGKAP -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Lampiran IV</div>
+  <div class="chapter-icon">❋</div>
+  <div class="chapter-title">Kumpulan Doa Harian</div>
+  <div class="chapter-subtitle">
+    Doa-doa yang disebutkan dalam sumber referensi —<br>
+    dari bangun tidur hingga kembali tidur
+  </div>
+</div>
+
+<div class="page">
+
+<h2>Kumpulan Doa Harian dari Sumber Referensi</h2>
+
+<p class="intro-text">
+  Berikut adalah kumpulan doa-doa yang disebutkan dalam sumber referensi yang diberikan, disusun sesuai urutan waktu dalam sehari.
+</p>
+
+<h3>Doa Bangun Tidur</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ
+  </div>
+  <div class="transliteration">Alhamdulillahilladzi ahyana ba'da ma amatana wa ilaihin nusyur.</div>
+  <div class="translation">"Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan kepada-Nya kami kembali."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Shahih al-Bukhari no. 6314</div></div>
+</div>
+
+<h3>Doa Ketika Terkejut dari Tidur</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ
+  </div>
+  <div class="transliteration">La ilaha illallahu wahdahu la syarika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli syay'in qadir.</div>
+  <div class="translation">"Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Shahih al-Bukhari no. 6313</div></div>
+</div>
+
+<h3>Doa Memohon Rezeki yang Cukup</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَللّٰهُمَّ اكْفِنِيْ بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِيْ بِفَضْلِكَ عَمَّنْ سِوَاكَ
+  </div>
+  <div class="transliteration">Allahumma-kfini bi halalika 'an haramika wa aghnini bi fadhlika 'amman siwak.</div>
+  <div class="translation">"Ya Allah, cukupkanlah aku dengan yang halal dan jauhkanlah aku dari yang haram, dan cukupkanlah aku dengan karunia-Mu dari selain-Mu."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Sunan at-Tirmidzi no. 3563. <span class="grade grade-hasan">Hasan</span></div></div>
+</div>
+
+<h3>Doa Setelah Shalat: Berlindung dari Kekafiran dan Kefakiran</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ
+  </div>
+  <div class="transliteration">Allahumma inni a'udzuka minal-kufri wal-faqr.</div>
+  <div class="translation">"Ya Allah, aku berlindung kepada-Mu dari kekafiran dan kefakiran."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Sunan Abu Dawud no. 1537. Dibaca setelah setiap shalat fardhu. <span class="grade grade-shahih">Shahih</span></div></div>
+</div>
+
+<h3>Doa Berlindung dari Kesusahan, Kesedihan, dan Ketidakmampuan</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ
+  </div>
+  <div class="transliteration">Allahumma inni a'udzuka minal-hammi wal-hazan, wa a'udzuka minal-'ajzi wal-kasal, wa a'udzuka minal-jubni wal-bukhl, wa a'udzuka min ghalabatid-daini wa qahrir-rijal.</div>
+  <div class="translation">"Ya Allah, aku berlindung kepada-Mu dari kesusahan dan kesedihan, dari ketidakmampuan dan kemalasan, dari kepengecutan dan kekikiran, dari lilitan utang dan tekanan manusia."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Shahih al-Bukhari no. 6369; Shahih Muslim no. 2706. <span class="grade grade-shahih">Shahih</span></div></div>
+</div>
+
+<h3>Doa Sa'd bin Abi Waqqash — Memohon Kehormatan dan Kekayaan</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ عِزًّا وَمِنْكَ الْعِزُّ، وَلَا عِزَّ إِلَّا بِعَمَلٍ، وَلَا عَمَلَ إِلَّا بِمَالٍ، وَلَا مَالَ يُغْنِي فَقَرُ، وَلَا أَقْدِرُ عَلَى ذَلِكَ إِلَّا بِغِنَاكَ
+  </div>
+  <div class="transliteration">Allahumma inni as'aluka 'izzan wa minkal-'izzu, wa la 'izza illa bi 'amal, wa la 'amal illa bi mal, wa la malu yughni faqru, wa la aqdiru 'ala dhalika illa bi ghinak.</div>
+  <div class="translation">"Ya Allah, aku memohon kepada-Mu kehormatan, dan kehormatan hanya dari-Mu. Tidak ada kehormatan tanpa amal, dan tidak ada amal tanpa harta. Kefakiran tidak membuatku mampu berfungsi, dan aku tidak mampu kecuali dengan kekayaan dari-Mu."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Al-Hakim dalam al-Mustadrak. <span class="grade grade-shahih">Shahih</span></div></div>
+</div>
+
+<h3>Doa Cukup dan Qana'ah</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَللّٰهُمَّ اكْفِ أَهْلَ مُحَمَّدٍ بِمَا كَفَيْتَهُمْ وَأَطْعِمْهُمْ مِمَّا رَزَقْتَهُمْ
+  </div>
+  <div class="transliteration">Allahumma-kfi aala Muhammad bi ma kasaita, wa at'imhum mimma razaqtahum.</div>
+  <div class="translation">"Ya Allah, cukupkanlah keluarga Muhammad ﷺ dengan apa yang Engkau pilihkan untuk mereka, dan berilah mereka makan dari apa yang Engkau rezekikan kepada mereka."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Shahih al-Bukhari no. 5372; Shahih Muslim no. 1055. <span class="grade grade-shahih">Shahih</span></div></div>
+</div>
+
+<h3>Doa Sebelum Tidur</h3>
+
+<div class="amalan-card">
+  <div class="arabic-text">
+    اَللّٰهُمَّ بِاسْمِكَ أَمُوْتُ وَأَحْيَا
+  </div>
+  <div class="transliteration">Allahumma bismika amutu wa ahya.</div>
+  <div class="translation">"Ya Allah, dengan nama-Mu aku mati dan aku hidup."</div>
+  <div class="reference-block"><div class="ref-label">Referensi</div><div class="ref-text">Shahih al-Bukhari no. 6324; Shahih Muslim no. 2711. <span class="grade grade-shahih">Shahih</span></div></div>
+</div>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- LAMPIRAN 5: INDEKS REFERENSI -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Lampiran V</div>
+  <div class="chapter-icon">❖</div>
+  <div class="chapter-title">Indeks Referensi</div>
+  <div class="chapter-subtitle">
+    Daftar referensi Al-Qur'an dan Hadits yang digunakan dalam dokumen ini
+  </div>
+</div>
+
+<div class="page">
+
+<h2>Indeks Referensi Al-Qur'an</h2>
+
+<table class="ref-table">
+  <thead>
+    <tr>
+      <th>No.</th>
+      <th>Surat</th>
+      <th>Ayat</th>
+      <th>Topik</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Al-An'am</td><td>162</td><td>Ibadah hanya untuk Allah</td></tr>
+    <tr><td>2</td><td>Al-A'raf</td><td>31</td><td>Larangan israf</td></tr>
+    <tr><td>3</td><td>At-Talaq</td><td>2–3</td><td>Rezeki bagi yang bertakwa</td></tr>
+    <tr><td>4</td><td>Al-Baqarah</td><td>245</td><td>Meminjami Allah dengan pinjaman yang baik</td></tr>
+    <tr><td>5</td><td>Al-Baqarah</td><td>282</td><td>Menulis utang dan transaksi</td></tr>
+    <tr><td>6</td><td>Al-Anfal</td><td>60</td><td>Infak di jalan Allah</td></tr>
+    <tr><td>7</td><td>Al-Isra</td><td>79</td><td>Shalat Tahajjud</td></tr>
+    <tr><td>8</td><td>Al-Hadid</td><td>22</td><td>Takdir dan ujian</td></tr>
+    <tr><td>9</td><td>Thaha</td><td>124</td><td>Akibat berpaling dari dzikir</td></tr>
+    <tr><td>10</td><td>Nuh</td><td>10–11</td><td>Istighfar membuka rezeki</td></tr>
+    <tr><td>11</td><td>Ibrahim</td><td>7</td><td>Syukur dan penambahan nikmat</td></tr>
+    <tr><td>12</td><td>An-Nisa</td><td>9</td><td>Menjaga warisan untuk keluarga</td></tr>
+    <tr><td>13</td><td>An-Nisa</td><td>103</td><td>Kewajiban shalat</td></tr>
+    <tr><td>14</td><td>An-Nahl</td><td>97</td><td>Kehidupan yang baik bagi yang beramal saleh</td></tr>
+    <tr><td>15</td><td>Al-Munafiqun</td><td>10</td><td>Infak sebelum kematian</td></tr>
+    <tr><td>16</td><td>Muhammad</td><td>38</td><td>Kikir merugikan diri sendiri</td></tr>
+    <tr><td>17</td><td>At-Tawbah</td><td>103</td><td>Zakat menyucikan harta</td></tr>
+    <tr><td>18</td><td>Al-Isra</td><td>26–27</td><td>Larangan pemborosan</td></tr>
+  </tbody>
+</table>
+
+<h2 style="margin-top: 1cm;">Indeks Referensi Hadits</h2>
+
+<table class="ref-table">
+  <thead>
+    <tr>
+      <th>No.</th>
+      <th>Sumber</th>
+      <th>No. Hadits</th>
+      <th>Topik</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Shahih al-Bukhari</td><td>6314</td><td>Doa bangun tidur</td><td>Shahih</td></tr>
+    <tr><td>2</td><td>Shahih al-Bukhari</td><td>6313</td><td>Doa terkejut dari tidur</td><td>Shahih</td></tr>
+    <tr><td>3</td><td>Shahih al-Bukhari</td><td>162</td><td>Membasuh tangan setelah bangun</td><td>Shahih</td></tr>
+    <tr><td>4</td><td>Shahih al-Bukhari</td><td>1145</td><td>Allah turun di sepertiga malam terakhir</td><td>Shahih</td></tr>
+    <tr><td>5</td><td>Shahih al-Bukhari</td><td>998</td><td>Witir sebagai penutup malam</td><td>Shahih</td></tr>
+    <tr><td>6</td><td>Shahih Muslim</td><td>725</td><td>Keutamaan 2 rakaat Fajar</td><td>Shahih</td></tr>
+    <tr><td>7</td><td>Shahih Muslim</td><td>720</td><td>Shalat Dhuha</td><td>Shahih</td></tr>
+    <tr><td>8</td><td>Sunan Abu Dawud</td><td>1537</td><td>Berlindung dari kufur dan faqr</td><td>Shahih</td></tr>
+    <tr><td>9</td><td>Shahih al-Bukhari</td><td>6369</td><td>Berlindung dari kesedihan</td><td>Shahih</td></tr>
+    <tr><td>10</td><td>Sunan at-Tirmidzi</td><td>586</td><td>Dzikir pagi setelah Subuh</td><td>Hasan</td></tr>
+    <tr><td>11</td><td>Shahih al-Bukhari</td><td>6416</td><td>Hidup sebagai musafir</td><td>Shahih</td></tr>
+    <tr><td>12</td><td>Shahih al-Bukhari</td><td>3562</td><td>Makan kurma dan air</td><td>Shahih</td></tr>
+    <tr><td>13</td><td>Sunan at-Tirmidzi</td><td>2377</td><td>Tidur di tikar kasar</td><td>Hasan Shahih</td></tr>
+    <tr><td>14</td><td>Shahih al-Bukhari</td><td>1427</td><td>Tangan di atas lebih baik</td><td>Shahih</td></tr>
+    <tr><td>15</td><td>Shahih Muslim</td><td>2588</td><td>Sedekah tidak mengurangi harta</td><td>Shahih</td></tr>
+    <tr><td>16</td><td>Shahih al-Bukhari</td><td>1421</td><td>Sedekah terbaik</td><td>Shahih</td></tr>
+    <tr><td>17</td><td>Shahih al-Bukhari</td><td>5971</td><td>Nafkah dimulai dari keluarga</td><td>Shahih</td></tr>
+    <tr><td>18</td><td>Sunan at-Tirmidzi</td><td>2344</td><td>Tawakal seperti burung</td><td>Hasan</td></tr>
+    <tr><td>19</td><td>Shahih al-Bukhari</td><td>5986</td><td>Silaturahmi melapangkan rezeki</td><td>Shahih</td></tr>
+    <tr><td>20</td><td>Shahih al-Bukhari</td><td>5372</td><td>Doa mencukupkan rezeki</td><td>Shahih</td></tr>
+    <tr><td>21</td><td>Shahih Muslim</td><td>2706</td><td>Doa berlindung dari kesedihan</td><td>Shahih</td></tr>
+    <tr><td>22</td><td>Sunan at-Tirmidzi</td><td>2380</td><td>Makan sepertiga</td><td>Hasan</td></tr>
+    <tr><td>23</td><td>Sunan at-Tirmidzi</td><td>2819</td><td>Allah suka bekas nikmat pada hamba</td><td>Hasan</td></tr>
+    <tr><td>24</td><td>Shahih Muslim</td><td>91</td><td>Allah suka keindahan</td><td>Shahih</td></tr>
+    <tr><td>25</td><td>Shahih al-Bukhari</td><td>247</td><td>Wudhu dan tidur miring kanan</td><td>Shahih</td></tr>
+    <tr><td>26</td><td>Shahih al-Bukhari</td><td>2311</td><td>Ayat Kursi sebelum tidur</td><td>Shahih</td></tr>
+    <tr><td>27</td><td>Shahih al-Bukhari</td><td>5017</td><td>Al-Ikhlas, Al-Falaq, An-Nas sebelum tidur</td><td>Shahih</td></tr>
+    <tr><td>28</td><td>Shahih al-Bukhari</td><td>3705</td><td>Tasbih sebelum tidur</td><td>Shahih</td></tr>
+    <tr><td>29</td><td>Shahih Muslim</td><td>657</td><td>Shalat Subuh berjamaah</td><td>Shahih</td></tr>
+    <tr><td>30</td><td>Shahih Muslim</td><td>656</td><td>Shalat Isya berjamaah</td><td>Shahih</td></tr>
+    <tr><td>31</td><td>Sunan at-Tirmidzi</td><td>3563</td><td>Doa memohon rezeki halal</td><td>Hasan</td></tr>
+    <tr><td>32</td><td>Sunan Ibnu Majah</td><td>224</td><td>Menuntut ilmu wajib</td><td>Hasan</td></tr>
+    <tr><td>33</td><td>Shahih Muslim</td><td>996</td><td>Nafkah keluarga pahala terbesar</td><td>Shahih</td></tr>
+    <tr><td>34</td><td>Al-Hakim</td><td>Al-Mustadrak</td><td>Doa Sa'd bin Abi Waqqash</td><td>Shahih</td></tr>
+    <tr><td>35</td><td>Shahih al-Bukhari</td><td>5355</td><td>Sedekah dari sisa kebutuhan</td><td>Shahih</td></tr>
+    <tr><td>36</td><td>Shahih al-Bukhari</td><td>6446</td><td>Kekayaan adalah kekayaan hati</td><td>Shahih</td></tr>
+  </tbody>
+</table>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+</div><!-- end page -->
+
+<!-- ================================================================ -->
+<!-- CATATAN SUMBER DAN METODOLOGI -->
+<!-- ================================================================ -->
+<div class="section-divider">
+  <div class="chapter-num">Catatan Akhir</div>
+  <div class="chapter-icon">✦</div>
+  <div class="chapter-title">Sumber dan Metodologi</div>
+  <div class="chapter-subtitle">
+    Transparansi dalam pengambilan referensi dan penandaan sumber
+  </div>
+</div>
+
+<div class="page">
+
+<h2>Catatan Sumber dan Metodologi</h2>
+
+<h3>Sumber yang Digunakan</h3>
+
+<p>Dokumen ini disusun berdasarkan sumber-sumber berikut:</p>
+
+<ol>
+  <li><strong>Dokumen kerangka "Kitab Hidup Pribadiku"</strong> — dokumen pribadi versi final April 2026 yang menetapkan struktur 7 bab dari bangun tidur hingga tidur kembali.</li>
+  <li><strong>Ceramah Ustadha Reem Shaikh:</strong> "Islamic Minimalism and the Peace It Brings" — membahas prinsip zuhud, keseimbangan dunia-akhirat, dan teladan Nabi ﷺ dalam kesederhanaan.</li>
+  <li><strong>Ceramah Dr. Belal Assaad:</strong> "8 Minimalist Habits That Can Make You Effortlessly Rich" — membahas 8 cara meningkatkan kekayaan, 10 penyebab berkurangnya rezeki, dan prinsip keuangan Islam.</li>
+  <li><strong>Ceramah (video tanpa narator spesifik):</strong> "Muslim Millionaires Made A LOT OF MONEY Doing This ONE THING" — membahas keutamaan sedekah dan kisah-kisah nyata balasan sedekah.</li>
+  <li><strong>Ceramah (video tanpa narator spesifik):</strong> "9 Minimalist Habits That Make You Effortlessly Rich" — membahas kebiasaan minimalis dalam keuangan.</li>
+</ol>
+
+<h3>Metodologi Referensi</h3>
+
+<p>Untuk setiap amalan yang disebutkan:</p>
+
+<ul>
+  <li>Referensi dari Al-Qur'an disertakan dengan nama surat dan nomor ayat.</li>
+  <li>Referensi dari hadits disertakan dengan nama kitab sumber, nomor hadits, dan grade (shahih, hasan, dhaif) jika diketahui.</li>
+  <li>Amalan yang tidak memiliki referensi yang dapat diverifikasi dari sumber yang diberikan ditandai dengan: <span class="flag-verify">Perlu verifikasi</span></li>
+  <li>Tidak ada referensi yang difabrikasi — jika tidak ditemukan dalam sumber, dinyatakan secara eksplisit.</li>
+</ul>
+
+<h3>Sumber yang Perlu Dirujuk untuk Kelengkapan</h3>
+
+<p>
+  Untuk melengkapi dokumen ini menjadi panduan 100+ halaman yang komprehensif dengan amalan-amalan harian spesifik (bacaan dzikir detail, doa-doa tambahan, tata cara wudhu, bacaan shalat, dll.), diperlukan sumber-sumber tambahan berikut:
+</p>
+
+<ul>
+  <li><strong>Hisnul Muslim</strong> (Benteng Muslim) karya Said bin Wahf al-Qahthani — kumpulan dzikir dan doa harian lengkap</li>
+  <li><strong>Al-Adzkar</strong> karya Imam An-Nawawi — ensiklopedia dzikir dan doa</li>
+  <li><strong>Riyadhus Shalihin</strong> karya Imam An-Nawawi — kumpulan hadits shahih tematik</li>
+  <li><strong>Bulughul Maram</strong> karya Ibnu Hajar al-Asqalani — hadits-hadits hukum</li>
+  <li><strong>Fikih ibadah</strong> dari mazhab yang dipilih — tata cara ibadah detail</li>
+</ul>
+
+<div class="ornament-sep">✦ ✦ ✦</div>
+
+<div style="text-align: center; margin-top: 2cm;">
+  <div style="font-family: 'Amiri', serif; font-size: 20pt; color: var(--gold-dark); direction: rtl; margin-bottom: 0.5cm;">
+    صَدَقَ اللهُ الْعَظِيْمُ
+  </div>
+  <div style="font-family: 'Playfair Display', serif; font-size: 14pt; color: var(--green-deep); margin-bottom: 0.3cm;">
+    Kitab Hidup Pribadiku
+  </div>
+  <div style="font-family: 'Source Serif 4', serif; font-size: 10pt; color: var(--text-muted); font-style: italic;">
+    Eling &middot; Beruntung &middot; Kaya Raya &middot; Husnul Khatimah
+  </div>
+  <div style="font-family: 'Source Serif 4', serif; font-size: 8.5pt; color: var(--text-light); margin-top: 1cm;">
+    Versi Final &middot; April 2026<br>
+    Dokumen Pribadi dan Konfidensial
+  </div>
+</div>
+
+</div><!-- end last page -->
+
 </body>
 </html>
