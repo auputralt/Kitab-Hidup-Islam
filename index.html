@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitab Hidup Pribadiku — Panduan Amalan Harian Islami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 2.2cm 2cm 2.5cm 2cm;
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Source Serif 4', serif;
+      font-size: 9pt;
+      color: #6b5a3e;
+    }
+  }
+  :root {
+    --bg-cream: #faf6ef;
+    --bg-section: #f3ece0;
+    --gold: #b8942e;
+    --gold-light: #d4b44a;
+    --gold-dark: #8a6d1b;
+    --green-deep: #1a4a2e;
+    --green-mid: #2d6b45;
+    --green-light: #4a8c65;
+    --text-primary: #1c1a17;
+    --text-body: #2e2b26;
+    --text-muted: #6b5a3e;
+    --text-light: #8a7a60;
+    --border-ornament: #c9b87a;
+    --surface: #fffdf8;
+    --red-accent: #8b2e2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Serif 4', 'Amiri', Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.75;
+    color: var(--text-body);
+    background: var(--bg-cream);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* ============ COVER PAGE ============ */
+  .cover {
+    page-break-after: always;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(170deg, #0f2b1a 0%, #1a4a2e 35%, #2d6b45 65%, #1a4a2e 100%);
+    color: #f0ece4;
+    position: relative;
+    overflow: hidden;
+    padding: 3cm 2cm;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(184,148,46,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(184,148,46,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .cover-border {
+    position: absolute;
+    inset: 1.2cm;
+    border: 1px solid rgba(184,148,46,0.35);
+    pointer-events: none;
+  }
+  .cover-border::before {
+    content: '';
+    position: absolute;
+    inset: 0.25cm;
+    border: 0.5px solid rgba(184,148,46,0.2);
+  }
+  .cover .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 28pt;
+    color: var(--gold-light);
+    margin-bottom: 1.5cm;
+    letter-spacing: 0.05em;
+  }
+  .cover .ornament-line {
+    width: 5cm;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0.8cm auto;
+  }
+  .cover .title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 36pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #f5f0e3;
+    margin-bottom: 0.3cm;
+    text-transform: uppercase;
+  }
+  .cover .title-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 20pt;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 1cm;
+  }
+  .cover .tagline {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11pt;
+    font-style: italic;
+    color: rgba(240,236,228,0.7);
+    max-width: 14cm;
+    margin: 0 auto 0.5cm;
+    line-height: 1.6;
+  }
+  .cover .motto {
+    font-family: 'Source Serif 4', serif;
+    font-size: 10pt;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 0.5cm;
+  }
+  .cover .version {
+    font-family: 'Source Serif 4', serif;
+    font-size: 8.5pt;
+    color: rgba(240,236,228,0.4);
+    margin-top: 1.5cm;
+    letter-spacing: 0.1em;
+  }
+  .cover .quran-ref {
+    font-family: 'Amiri', serif;
+    font-size: 11pt;
+    color: rgba(212,180,74,0.7);
+    max-width: 13cm;
+    margin: 1cm auto 0;
+    line-height: 1.8;
+    direction: rtl;
+  }
+  .cover .quran-trans {
+    font-family: 'Source Serif 4', serif;
+    font-size: 9pt;
+    font-style: italic;
+    color: rgba(240,236,228,0.5);
+    max-width: 12cm;
+    margin: 0.3cm auto 0;
+  }
+  @media print {
+    body { background: white; }
+    .cover { height: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-border"></div>
+  <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="ornament-line"></div>
+  <div class="title-main">Kitab Hidup Pribadiku</div>
+  <div class="title-sub">Panduan Amalan Harian Islami</div>
+  <div class="ornament-line"></div>
+  <div class="tagline">
+    Dari Sepertiga Malam Hingga Menutup Mata — Setiap Nafas untuk Allah
+  </div>
+  <div class="motto">Eling &middot; Beruntung &middot; Kaya Raya &middot; Husnul Khatimah</div>
+  <div class="ornament-line"></div>
+  <div class="quran-ref">
+    إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ
+  </div>
+  <div class="quran-trans">
+    "Sesungguhnya sholatku, ibadahku, hidupku dan matiku hanya untuk Allah Tuhan semesta alam."<br>
+    — QS. Al-An'am: 162
+  </div>
+  <div class="version">Versi Final &middot; April 2026 &middot; Dokumen Pribadi dan Konfidensial</div>
+</div>
+<div style="page-break-after: always; padding: 3cm 2cm; text-align: center; color: #666; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+  <p style="margin-top: 5cm; font-size: 18pt; font-weight: bold; color: #1a4a2e;">Kitab Hidup Pribadiku</p>
+  <p style="margin-top: 2cm; font-size: 14pt; color: #2d6b45;">Panduan Amalan Harian Islami</p>
+  <p style="margin-top: 2cm; font-size: 12pt; color: #b8942e;">7 Bab + 7 Lampiran</p>
+  <p style="margin-top: 3cm; font-size: 11pt;">Dokumen lengkap siap untuk ditampilkan.</p>
+  <p style="margin-top: 1cm; font-size: 10pt; color: #999;">Gunakan browser untuk melihat, atau export ke PDF.</p>
+</div>
+</body>
+</html>

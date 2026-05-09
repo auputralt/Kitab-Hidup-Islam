@@ -1,0 +1,27 @@
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+*.pdf
+*.docx
+
+# Node dependencies
+node_modules/
+package-lock.json
+
+# Temporary files
+*.tmp
+.temp/
+temp/
+
+# OS-specific
+Thumbs.db
+.AppleDouble
+.LSOverride
